@@ -51,7 +51,7 @@ Claude Sonnet 5.5 in all 240 rounds, yielding no candidate schedules to evaluate
 | `results/` | Saved evidence: plans, configs, episodes, summaries, manifests |
 | `paper/arxiv/` | arXiv paper source (`main.tex`) and `figures.py`, which redraws figures from `results/` |
 | `paper/wsc/` | Winter Simulation Conference version (WSC template, 12-page limit) |
-| `output/` | Rendered PDFs and the submitted arXiv source bundle |
+| `output/pdf/` | Rendered PDFs of both paper versions |
 | `tests/` | Unit and integration tests |
 | `agent_study/` | LLM-agent study harness (runner, scenarios, spending limits, replay); run book in `docs/llm-agent-study.md` |
 | `experiments/` | Action format and Anthropic adapter used by `agent_study/` |
