@@ -90,8 +90,10 @@ $PY -m unittest discover -s tests                         # test suite
 $PY -m paper_study.adversary verify results/adversary-v1  # rerun held-out evaluations
 ```
 
-Every runner in `paper_study/` takes `plan`, `run` and `verify` and refuses to
-overwrite existing output, so a fresh run goes in a new directory:
+Every saved result records SHA-256 hashes of the source files it depends on, and
+`verify` checks them before replaying. Every runner in `paper_study/` takes `plan`,
+`run` and `verify` and refuses to overwrite existing output, so a fresh run goes in
+a new directory:
 
 ```sh
 $PY -m paper_study.robustness plan results/my-run

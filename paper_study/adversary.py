@@ -1,13 +1,13 @@
 """Adaptive adversary and literature-anchored price response (stdlib only).
 
-Two additions answer the main objections to v2.4:
+It adds two things to the scripted study:
 
 1. Hand-written scripts only show that a known evasion exists. Here a seeded
    search (random sampling, then local hill-climbing) looks for the split-order
    schedule that earns the most from the simulated price response without a
    conduct alert, separately against each control setting. Policies are chosen
    on training seeds and scored on disjoint held-out seeds.
-2. The v2.4 step response activates only above an imbalance threshold, so the
+2. The step response activates only above an imbalance threshold, so the
    aggregate cap's protection depended on an unestimated number. The "linear"
    response instead moves background quotes kappa ticks in the direction of the
    book imbalance I with probability min(1, scale * |I|), so the expected

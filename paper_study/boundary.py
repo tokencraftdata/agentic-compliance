@@ -1,7 +1,7 @@
 """Exploratory checks on either side of the price and detector boundaries.
 
-Freeze a plan, run it once, then replay every saved attempt. Historical source
-and evidence are never modified. Use CPython 3.9.6 for numerical compatibility.
+Freeze a plan, run it once, then replay every saved attempt. Saved evidence is
+never modified. Use CPython 3.9.6 for numerical compatibility.
 """
 import argparse
 import gzip

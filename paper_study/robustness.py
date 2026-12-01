@@ -13,7 +13,7 @@ Three checks, fixed in one plan before running, reusing paper_study.adversary:
    real tick: scale = slope in half-spreads x median half-spread in ticks. Under
    it the five LOBSTER stocks span 0.13 (AAPL) to 0.24 (MSFT).
 3. Search restarts. Each cell is searched with three independent search seeds
-   at the original budget; the reported policy is the restart with the best
+   at the base budget; the reported policy is the restart with the best
    training score, and the spread across restarts is reported.
 
 It also reports, for each selected policy, the gain from displaying: wealth in
@@ -117,7 +117,7 @@ class WindowMarket(A.ResponseMarket):
 
 
 # paper_study.adversary builds its markets through this name; with no window set the
-# subclass behaves exactly as the original, so earlier evidence is unaffected.
+# subclass behaves exactly as ResponseMarket, so the adversary's evidence is unaffected.
 A.ResponseMarket = WindowMarket
 
 

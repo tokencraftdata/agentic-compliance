@@ -1,4 +1,4 @@
-"""Read-only review diagnostics, separate from the manuscript's reported study.
+"""Read-only diagnostics, separate from the manuscript's reported study.
 
 Run with CPython 3.9.6:
     python3 -m paper_study.reviewer_diagnostics /tmp/reviewer-diagnostics.json
@@ -6,7 +6,7 @@ Run with CPython 3.9.6:
 Replays the 40 saved gated responsive traces, checks their full-event hashes,
 and observes the imbalance immediately before the engine's response decision.
 Also tests one admissible action to show why the static balanced-book bound is
-not a universal invariant. No historical source or evidence is overwritten.
+not a universal invariant. No source or saved evidence is overwritten.
 """
 import argparse
 import gzip
