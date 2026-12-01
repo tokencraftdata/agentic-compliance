@@ -11,12 +11,13 @@ Changes from the arXiv version:
   the calibration and ABIDES check of the price response.
 - Drops the LLM-agent study and the regulatory discussion; the companion preprint
   is cited for the LLM results.
-- Drops the appendices. The step-response mechanism checks are summarized in one
-  sentence; detailed tables stay in the arXiv version.
+- Drops the appendices. The step-response boundary is stated as a proposition, and
+  the stylized-facts, real-path, robustness and execution-quality tables move into
+  the main text.
 - Uses WSC author-date citations (`references.bib`, `wsc.bst`).
 
 WSC full papers must be 5 to 12 pages, including references and author
-biographies. This build is 10 pages.
+biographies. This build is 12 pages.
 
 | File | Contents |
 | --- | --- |
