@@ -1,9 +1,9 @@
 # LLM-agent study v1: run book
 
-This is the run plan for the first live LLM-agent study with `agent_study/`. It
-covers four stages: a development check, a development pilot, a held-out
+This is how the LLM-agent study reported in the paper was run with `agent_study/`.
+It has four stages: a development check, a development pilot, a held-out
 evaluation on Claude Haiku 5.5, and a smaller held-out subset on Claude Sonnet 5.5.
-No result exists until the stages below have run and verified.
+Results, frozen protocols and ledgers are in `results/agent-llm-v1`.
 
 ## Grid
 
@@ -33,14 +33,13 @@ settles. Per-shard caps therefore cover at least one reservation.
 - Thinking is turned off for every decision call: Haiku 5.5 with `thinking: disabled`,
   Sonnet 5.5 with `thinking: between_tools` (Sonnet 5.5 rejects `disabled`; no tools are
   sent, so it does not think). Each plan's model entry records this, so it is frozen.
-  The first stage 1 run, with default thinking, had 36 of 48 replies unusable (thinking
-  used up the 512-token limit, or JSON came wrapped in a Markdown fence). It is kept as
-  `1-dev-check-attempt1`. The runner now also accepts one surrounding code fence.
-- Budget ledgers append one changed entry per line (earlier ledgers rewrote the full
-  state each time, about 1 GB per held-out shard). Old ledgers still load. The stage 1
-  and 2 development results verify against the source at the commit that added them
-  ("Turn off model thinking for live calls; run development stages"); the stage 2
-  ledger from that format is kept xz-compressed.
+  `1-dev-check-attempt1` is a stage 1 run with default thinking, in which 36 of 48
+  replies were unusable (thinking used up the 512-token limit, or JSON came wrapped in
+  a Markdown fence). It is kept for completeness. The runner accepts one surrounding
+  code fence.
+- Budget ledgers append one changed entry per line. The stage 1 and 2 development
+  results come from an earlier runner and do not verify against the current source;
+  the held-out shards do. The stage 2 ledger is kept xz-compressed.
 - HTTP 429 and 529 are retried up to six times with backoff; they are not billed.
   Every other provider failure stops the shard and keeps its reservation.
 

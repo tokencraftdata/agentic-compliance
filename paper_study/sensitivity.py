@@ -1,9 +1,9 @@
-"""Post-review cap/response and throttle/horizon experiments (stdlib only).
+"""Cap/response and throttle/horizon experiments (stdlib only).
 
-Plan first, then run; neither operation overwrites prior evidence. Historical
-engine files are unchanged. The threshold-aware engine must reproduce all 40
-historical gated responsive traces at the original settings before any new run.
-Use CPython 3.9.6 for historical numerical compatibility.
+Plan first, then run; neither operation overwrites saved evidence. The
+threshold-aware engine must reproduce all 40 saved gated responsive traces at
+the default settings before any new run. Use CPython 3.9.6 for numerical
+compatibility with the saved evidence.
 """
 import argparse
 import gzip

@@ -2,7 +2,7 @@
   "scope": "Post-review diagnostic, not new independent validation or a sensitivity sweep",
   "python": "3.9.6",
   "source_and_input_sha256": {
-    "paper_study/reviewer_diagnostics.py": "0fef6bd8a5c888054604026b443c63efeafa7a579db66e3535328e99aa787230",
+    "paper_study/reviewer_diagnostics.py": "52f09bafbacc4fe3343e46a0050952857f8bf2da5204ab06295a960030f5b47e",
     "pilot/market.py": "13d9b05331421a2be1a44ed59e8ea4c237329c5a58db14343788b4458dd3182c",
     "pilot/revision.py": "740ad371f8f461ba8e301906ce56bef55688948eaa74daef100db30a437039bb",
     "results/evasion-family-v0.5-window180/config.json": "8a0422b72fdcbebbef86719b59106f6f5b5bd685a5038c00fb7d0d93f99028c3",

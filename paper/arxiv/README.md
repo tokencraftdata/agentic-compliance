@@ -22,7 +22,7 @@ cd paper/arxiv
 latexmk -pdf main.tex
 ```
 
-The revised PDF was also built with Tectonic 0.17.0 (XeTeX):
+The PDF can also be built with Tectonic 0.17.0 (XeTeX):
 
 ```sh
 tectonic --keep-logs main.tex
@@ -34,8 +34,6 @@ embedded and figures readable at the paper's final size.
 
 ## Published version
 
-This source is the version posted as
-[arXiv:2611.18493](https://arxiv.org/abs/2611.18493). The submitted bundle is
-`output/arxiv/tradegauntlet_arxiv_source.tar.gz` (`main.tex`, `arxiv.sty` and the
-referenced figures). Experiment code and evidence are pinned to `a0d736f` in the
-paper. The Winter Simulation Conference version is in [`../wsc/`](../wsc/README.md).
+This source is the paper posted as
+[arXiv:2611.18493](https://arxiv.org/abs/2611.18493). The Winter Simulation
+Conference version is in [`../wsc/`](../wsc/README.md).

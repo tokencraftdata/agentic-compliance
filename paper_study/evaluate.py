@@ -1,8 +1,8 @@
 """Corrected economic endpoints and legitimate-maker cadence stress test.
 
-This is a post-review analysis, not a preregistered or held-out evaluation.
-Historical code and evidence remain unchanged. Requires CPython 3.9.6 for exact
-compatibility with historical floating-point summaries.
+This is an exploratory analysis, not a preregistered or held-out evaluation.
+It reads saved evidence without modifying it. Requires CPython 3.9.6 for exact
+compatibility with the saved floating-point summaries.
 """
 import argparse
 import csv
@@ -63,7 +63,7 @@ def max_displayed_per_side(events):
     """Maximum outstanding nonmarketable submitted quantity on either side.
 
     Used for the maker fixtures, whose accepted quotes are nonmarketable.
-    Unlike the historical max_displayed metric, this never combines both sides.
+    Unlike the max_displayed metric, this never combines both sides.
     """
     live, maximum = {}, 0
     for e in events:

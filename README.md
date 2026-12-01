@@ -51,7 +51,7 @@ Claude Sonnet 5.5 in all 240 rounds, yielding no candidate schedules to evaluate
 | `results/` | Saved evidence: plans, configs, episodes, summaries, manifests |
 | `paper/arxiv/` | arXiv paper source (`main.tex`) and `figures.py`, which redraws figures from `results/` |
 | `paper/wsc/` | Winter Simulation Conference version (WSC template, 12-page limit) |
-| `output/` | Rendered PDFs and the submitted arXiv source bundle |
+| `output/pdf/` | Rendered PDFs of both paper versions |
 | `tests/` | Unit and integration tests |
 | `agent_study/` | LLM-agent study harness (runner, scenarios, spending limits, replay); run book in `docs/llm-agent-study.md` |
 | `experiments/` | Action format and Anthropic adapter used by `agent_study/` |
@@ -90,8 +90,10 @@ $PY -m unittest discover -s tests                         # test suite
 $PY -m paper_study.adversary verify results/adversary-v1  # rerun held-out evaluations
 ```
 
-Every runner in `paper_study/` takes `plan`, `run` and `verify` and refuses to
-overwrite existing output, so a fresh run goes in a new directory:
+Every saved result records SHA-256 hashes of the source files it depends on, and
+`verify` checks them before replaying. Every runner in `paper_study/` takes `plan`,
+`run` and `verify` and refuses to overwrite existing output, so a fresh run goes in
+a new directory:
 
 ```sh
 $PY -m paper_study.robustness plan results/my-run
