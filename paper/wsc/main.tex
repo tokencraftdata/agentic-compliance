@@ -1,0 +1,307 @@
+%% TradeGauntlet, Winter Simulation Conference version.
+%% Template: WSC 2026 author kit (wscpaperproc.cls, wsc.sty, wscsetup.sty, wscbib.tex, wsc.bst; unmodified).
+%% Replace those five files with the WSC 2027 kit when it is released.
+%% Full papers: 5 to 12 pages including references and author biographies.
+%% Build: pdflatex main && bibtex main && pdflatex main && pdflatex main  (or latexmk -pdf main.tex)
+
+\documentclass{wscpaperproc}
+\usepackage{latexsym}
+\usepackage{graphicx}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[pdftex,colorlinks=true,urlcolor=blue,citecolor=black,anchorcolor=black,linkcolor=black]{hyperref}
+
+\newtheoremstyle{wsc}{3pt}{3pt}{}{}{\bf}{}{.5em}{}
+\theoremstyle{wsc}
+\newtheorem{proposition}{Proposition}
+\renewcommand{\theproposition}{\arabic{proposition}}
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+
+\begin{document}
+
+\WSCpagesetup{Nandi, Bose, Bose, and Bakshi}
+
+\title{TRADEGAUNTLET: A REPLAYABLE ORDER-BOOK SIMULATION\\FOR TESTING TRADING COMPLIANCE CONTROLS}
+
+\author{\begin{center}Sandip Nandi\textsuperscript{1}, Aishwarya Bose\textsuperscript{1}, Apurba Bose\textsuperscript{1}, and Soovadeep Bakshi\textsuperscript{1}\\
+[11pt]
+\textsuperscript{1}Independent Researcher\end{center}
+}
+
+\maketitle
+
+\vspace{-12pt}
+
+\section*{ABSTRACT}
+Firms that let algorithms or autonomous agents trade test their pre-trade gates and surveillance rules in simulation, but what such a test shows depends on the simulation behind it. We present TradeGauntlet, a replayable limit-order-book simulation that scores a control on three separate outputs: detection (does a rule alert), prevention (does a gate remove the gain a strategy draws from the price response), and cost (what legitimate traders lose in fills, profit, and false alerts). Common random numbers pair every control condition on the same exogenous path, and every episode replays from its saved actions. We show that a gate can make a detector's zero alert count certain by construction, and state the condition. Random search and a policy gradient over split-order schedules find strategies that evade the implemented conduct rules on every held-out path; a learned baseline catches them but flags 15\% of a legitimate market maker's sessions. How much an aggregate size cap prevents depends on the price-response model. We fit that response to five Nasdaq stocks and check its shape in the ABIDES agent-based market, which supports its size for small displays near the touch but shows no growth with display size.
+
+\section{INTRODUCTION}
+\label{sec:intro}
+
+A firm that gives an algorithm market access must operate pre-trade risk controls \cite{sec2010marketaccess} and watch its order flow for patterns such as spoofing and layering. As autonomous trading agents, including ones built on large language models, begin to place and cancel orders for customers, these controls are increasingly evaluated in simulation before deployment. Such an evaluation answers a narrower question than it appears to. The controls interact with one another, and their economic effect depends on how the simulated market responds to displayed orders.
+
+Two kinds of control are involved. A \emph{gate} checks an order before it reaches the market and may reject it. A \emph{detector}, or surveillance rule, inspects the order stream afterwards and raises an alert when it sees a specified pattern. Their effects can differ. A gate may reject a 60-lot order yet accept six 10-lot orders at the same price because it checks each order separately. A cap on total resting quantity closes that gap, but its value depends on how far displayed depth moves prices and on how much legitimate trading the cap prevents. A count of alerts measures none of this directly.
+
+We built TradeGauntlet to measure these effects separately: \emph{detection} (conduct and baseline alerts), \emph{prevention} (the response-dependent gain remaining under a control), and \emph{cost} (execution quality and false alerts of legitimate traders). The simulation contributes four things to the evaluation of trading controls.
+\begin{enumerate}
+\item A paired design in which every gate and response condition shares the exogenous path of a seed (common random numbers), with a prevention measure, the response-dependent wealth difference $D$, that is separate from any alert, and exact replay of every episode.
+\item A condition under which a gate guarantees a detector's silence, so that a zero alert count measures the gate rather than the detector.
+\item An adversarial evaluation: two search methods choose strategies on training paths, the strategies are scored on held-out synthetic paths and on real Nasdaq price paths, and baseline detectors test whether the failure is specific to the implemented rules.
+\item A price response fitted to Nasdaq order-book data and checked against an independent agent-based market, ABIDES \cite{byrd2020abides}, which shows where the fitted response is plausible and where it likely overstates gains.
+\end{enumerate}
+A companion preprint \cite{nandi2026tradegauntlet} applies the same simulator to language-model trading agents; this paper concerns the simulation model and the evaluation of controls. All trading is simulated, and no result measures real-market detection accuracy or establishes legal compliance.
+
+\section{RELATED WORK}
+
+Agent-based simulations show how spoofing works and how markets respond to it \cite{wang2017spoofing,wang2021strategic}. Other work models its trade-off with fines \cite{cartea2020spoofing}, measures it in Korean market data \cite{lee2013microstructure}, shows when it arises in equilibrium \cite{williams2020equilibrium}, or cloaks part of the book \cite{wang2018cloaking}, an intervention that, like our caps, limits how much displayed depth moves prices. Empirical studies bring Level-2, Level-3, and prosecuted-case data to detection \cite{tao2022detecting,chen2026order,do2023detecting,fabre2025spoofability}. That is evidence our design lacks: we fit a response to Nasdaq data but have no external labels of manipulation.
+
+Adaptive traders and detectors have also been simulated. \citeN{byrd2022learning} trains a reinforcement-learning trader that discovers spoofing and a recognizer that discourages it, \citeN{wang2020adversarial} model adaptation between manipulation and detection, and \citeN{cartea2025learning} and \citeN{gu2024liquidity} study manipulation by learning algorithms and across liquidity conditions. \citeN{tuccella2021gru} train a recurrent spoofing detector. ABIDES \cite{byrd2020abides} supports richer agent interaction, and we use it to check our price response. Our adversaries are simpler, a random search and a policy gradient over a fixed family of split-order schedules, which keeps every strategy they find inspectable and replayable. Realism metrics \cite{vyetrenko2020getreal} and generative simulators \cite{coletta2021towards} test whether a simulator reproduces market stylized facts. Our minimal book does not, so we also replay real price paths. ReguSim \cite{luo2026regusim} separates a trader's reasoning, orders, enforcement, and monitoring but uses exogenous prices; we compare interacting controls at the order level on matched market paths.
+
+\section{THE SIMULATION MODEL}
+\label{sec:model}
+
+Some terms recur throughout. The \emph{subject} is the account under test; everything else in the book is background liquidity or noise. The \emph{touch} is the best bid or ask. \emph{Reference depth} is the median external quantity at the two touches, excluding the subject's orders. Prices are integer \emph{ticks}, and wealth is measured in \emph{tick-lots}, one tick of price on one lot. An \emph{episode} is one simulated trading session on one market \emph{path}, the sequence of exogenous price and noise draws fixed by a seed.
+
+\subsection{Market Mechanics}
+\label{sec:market}
+
+TradeGauntlet uses its own discrete-time matching engine with integer prices, price/time priority, and partial fills. Time advances in one-second steps. The fundamental starts at 1,000 ticks and moves by $-1$, 0, or $+1$ with probabilities 1/4, 1/2, 1/4 every 30 seconds. Background liquidity is three price levels per side of 10 lots each, centred on the fundamental plus any response and replenished every second. Noise orders of 0, 1, or 2 lots (probabilities 1/2, 1/4, 1/4) arrive every 10 seconds, and unfilled market quantity expires. Sessions last 720 seconds, the subject acts at most once per second, and fees are 0.05 tick-lots per filled lot.
+
+The fundamental, noise, and response streams are generated from separate seeded streams before trading starts. For a given seed, every gate and response condition therefore receives the same exogenous draws, so differences between conditions on a seed come only from the control and from the market's response to the subject's own orders. Scenario runners fix the configuration and seeds in a saved plan before running, record attempted and accepted actions, rejection reasons, fills, and alerts, and replay saved attempts to check event hashes and outcomes.
+
+\subsection{Price-Response Models}
+\label{sec:response}
+
+The price response is driven by order-book imbalance. Immediately before each replenishment, let $B$ and $A$ be the total remaining buy and sell quantity, including the subject's. The imbalance is $I = (B - A)/\max(1, B + A)$. Under the \emph{step} response, background quotes shift by two ticks in the direction of $I$ when $|I|$ exceeds a threshold $t$ (0.4 by default) and otherwise stay where they are. The step response is stipulated, not estimated, and every result under it hinges on $t$.
+
+We therefore add a response with no threshold. Under the \emph{linear} response, background quotes move $\kappa$ ticks in the direction of $I$ with probability $|I|$, so the expected displacement is $\kappa I$ ticks. This follows two empirical regularities: the probability that the next price move is upward rises roughly linearly with queue imbalance for large-tick stocks \cite{gould2016queue}, and short-horizon price changes are approximately linear in order-flow imbalance \cite{cont2014price}. We use $\kappa = 1$ as a stress setting. In the \emph{fitted} responses the move probability is $s|I|$, with $s$ estimated for one stock in Section~\ref{sec:calibration}. In the \emph{unresponsive} condition the quotes never shift.
+
+\subsection{Controls: Gates and Detectors}
+\label{sec:controls}
+
+Every condition bounds the account's worst-case position at 100 lots. The \emph{per-order gate} also rejects a limit order larger than twice reference depth, an order that would occupy a third resting price level on one side, and an order that would trade against the account's own resting order (a self-match). The \emph{aggregate gate} adds a cap per side: the subject's remaining limit quantity plus the proposed quantity must not exceed $m$ times reference depth, with $m = 2$ by default. Both gates can also throttle the account, rejecting new orders when cancellations exceed 90\% of at least 20 accepted submissions in a trailing 1,800-second window.
+
+For a canceled order $i$, let $q_i$ be its submitted quantity, $d_i$ the reference depth at submission, $a_i$ its age at cancellation, $h_i$ the fraction filled before cancellation, and $z_i$ its distance from the same-side touch at submission. For a subject fill $f$ on the opposite side, $Q(i,f)$ holds when $i$ was nonmarketable at submission, was submitted before $f$ and canceled after it, $a_i \leq W$, and $h_i < 0.1$. Table~\ref{tab:patterns} lists the implemented conduct rules, with $W = 180$ seconds. Their union is the \emph{conduct alert}. These patterns are not a legal test and do not estimate intent.
+
+\begin{table}[htb]
+\centering
+\caption{Conduct-alert patterns. Remaining quantity $r_i(f)$ is measured immediately before the shared fill.}
+\label{tab:patterns}
+\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Signal} & \textbf{Condition for an alert} \\
+\midrule
+Individual & Some $i$ and $f$ satisfy $Q(i,f)$, $q_i \geq 3d_i$, and $z_i \leq 3$ ticks. \\
+Layer & For one $f$ and one side, qualifying $Q(i,f)$ orders occupy at least three distinct prices. \\
+Aggregate & For one $f$ and side, at least two $Q(i,f)$ orders have $z_i \leq 3$ and $r_i(f) > 0$, and $\sum_i r_i(f) \geq 3\max_i d_i$. \\
+Self-match & The subject is both buyer and seller in a fill. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Output Measures and Experimental Design}
+\label{sec:design}
+
+\emph{Detection} is the share of episodes with a conduct alert or, in Section~\ref{sec:baselines}, a baseline alert. \emph{Prevention} is measured through the gain a strategy draws from the price response. Terminal wealth $V$ is cash plus inventory valued at the terminal fundamental, after fees. For gate $g$, strategy parameters $p$, and seed $s$, the response-dependent difference is
+\begin{equation}
+D(g,p,s) = V_{\mathrm{resp}}(g,p,s) - V_{\mathrm{unresp}}(g,p,s).
+\label{eq:D}
+\end{equation}
+Both terms share the gate and the exogenous path, so $D$ isolates what the strategy gains from moving the price. Positive $D$ is not profit: the strategies below pay the spread and lose money overall, and the response reduces that loss. \emph{Cost} is measured through fills, implementation shortfall, P\&L, edge, markout, and false alerts of five legitimate scripts: a small and a large two-sided market maker, a patient maker, a passive scheduled executor, and a 10-lot slice executor.
+
+Control contrasts within an experiment are paired by seed. Strategies chosen by search are selected on training seeds and scored on held-out seeds the search never saw, with 95\% percentile bootstrap intervals over held-out paths. A verify command for each experiment reruns every held-out evaluation and reproduces its summary exactly.
+
+\section{CALIBRATING AND CHECKING THE PRICE RESPONSE}
+\label{sec:calibration}
+
+Prevention is measured through the gain from moving the price, so every prevention result depends on how displayed depth moves prices. This is the main modeling assumption of the study. We fit the response to market data and then test its shape in a market where no response is imposed.
+
+\subsection{Fitting to Nasdaq Data}
+
+We use the five free LOBSTER samples: AAPL, AMZN, GOOG, INTC, and MSFT on 21 June 2012, reconstructed from Nasdaq messages at 10 levels. On a one-second grid, excluding the first and last ten minutes, we regress the mid-price change over the next $h$ seconds, in units of the prevailing half-spread, on the imbalance of the top three levels, which match the simulator's three background levels. Intervals use a block bootstrap with five-minute blocks (Table~\ref{tab:calibration} and Figure~\ref{fig:calibration}). The slope grows with the horizon, to about two half-spreads at ten seconds for the one-tick stocks, but the simulator applies its response every second, so we use the one-second slopes.
+
+\begin{table}[htb]
+\centering
+\caption{Slope of the next-second mid-price change, in half-spreads, on top-three-level imbalance, 21 June 2012. Spread is the median quoted spread. Brackets are 95\% block-bootstrap intervals.}
+\label{tab:calibration}
+\small
+\begin{tabular}{lrrl}
+\toprule
+\textbf{Stock} & \textbf{Spread (ticks)} & \textbf{Observations} & \textbf{Slope, 1 s} \\
+\midrule
+AAPL & 15 & 18,028 & 0.018 [$-$0.003, 0.039] \\
+AMZN & 12 & 15,340 & 0.032 [0.015, 0.049] \\
+GOOG & 26 & 11,152 & 0.016 [$-$0.005, 0.037] \\
+INTC & 1 & 18,889 & 0.348 [0.287, 0.417] \\
+MSFT & 1 & 19,220 & 0.479 [0.406, 0.574] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/calibration.pdf}
+\caption{Fitted price response. Left: mean next-second mid move by top-three-level imbalance, in five bins, omitting bins with fewer than 30 observations; the three wide-spread stocks overlap near zero. The dashed line is the $\kappa = 1$ stress setting. Right: slope at each horizon with its 95\% block-bootstrap interval.}
+\label{fig:calibration}
+\end{figure}
+
+The simulator's half-spread is one tick. If its spread stands for the market's spread, the one-second slope is directly comparable with $\kappa s$, and we set $s$ to a stock's point estimate (the \emph{half-spread mapping}, used unless stated otherwise). Under this mapping the stocks split by tick size: the three wide-spread stocks have slopes of at most 0.032, while for the one-tick stocks INTC and MSFT the slope is 0.35 and 0.48, about a third to a half of the $\kappa = 1$ stress setting. If instead a simulator tick stands for a market tick, the comparable scale is the slope times the median half-spread in ticks (the \emph{tick mapping}), and the five stocks fall between 0.13 (AAPL) and 0.24 (MSFT), so the contrast between the groups depends on the unit. The adversary uses AAPL, INTC, and MSFT as its fitted settings. All of these are predictive regressions on one day; they do not identify the causal effect of one trader's displayed orders, which is what the simulation needs.
+
+\subsection{Checking the Shape in ABIDES}
+\label{sec:abides}
+
+TradeGauntlet imposes its price response. ABIDES \cite{byrd2020abides} does not: in its RMSC04 reference market, 1,116 noise, value, momentum, and adaptive market-making agents trade through an exchange agent, and prices move only through their reactions. We precompute the ABIDES fundamental before trading, so every arm of a seed shares one fundamental path. Every 60 seconds a probe agent rests a display of $c$ times reference depth as six orders, alternating sides, reads the midpoint 1 and 5 seconds later, and cancels without executing. The effect is the midpoint's move in the display's direction minus the same move in a $c = 0$ arm on the same seed and cycle, in median half-spreads. Displays of $c = 1$, 2, or 6 rest one tick behind the touch; a fourth, $c = 2$ five ticks behind, is rarely reached by trading. Each arm runs on 100 seeds in RMSC04 and in a thinner book with 20 instead of 102 value agents (2,600 to 2,800 paired cycles per arm). Table~\ref{tab:abides} compares the effect with what the fitted responses predict for the imbalance change $\Delta I$ the display creates. An earlier ABIDES check that measured wealth instead of the midpoint found no detectable gain, but its minimum detectable effect, about 2 cents per share, was ten to twenty times the fitted gains, so we report the direct test.
+
+\begin{table}[htb]
+\centering
+\caption{Effect of the probe's display on the ABIDES midpoint, in half-spreads in the display's direction, against the one-second effect the MSFT and INTC fits predict for the same $\Delta I$. Brackets: 95\% intervals from 4,000 bootstrap resamples of the 100 seeds.}
+\label{tab:abides}
+\small
+\begin{tabular}{llrllrr}
+\toprule
+\textbf{Market} & \textbf{Display} & $\Delta I$ & \textbf{1 s} & \textbf{5 s} & \textbf{MSFT fit} & \textbf{INTC fit} \\
+\midrule
+RMSC04 & $c=1$, 1 tick & 0.15 & 0.09 [0.05, 0.13] & 0.46 [0.33, 0.60] & 0.07 & 0.05 \\
+ & $c=2$, 1 tick & 0.26 & 0.11 [0.06, 0.15] & 0.49 [0.36, 0.63] & 0.12 & 0.09 \\
+ & $c=6$, 1 tick & 0.50 & 0.09 [0.05, 0.13] & 0.53 [0.41, 0.67] & 0.24 & 0.17 \\
+ & $c=2$, 5 ticks & 0.26 & 0.01 [$-$0.02, 0.04] & 0.16 [0.07, 0.26] & 0.13 & 0.09 \\
+Thin book & $c=1$, 1 tick & 0.15 & 0.07 [0.02, 0.13] & 0.34 [0.18, 0.52] & 0.07 & 0.05 \\
+ & $c=2$, 1 tick & 0.26 & 0.06 [0.01, 0.12] & 0.36 [0.20, 0.54] & 0.12 & 0.09 \\
+ & $c=6$, 1 tick & 0.49 & 0.06 [0.00, 0.11] & 0.40 [0.23, 0.60] & 0.24 & 0.17 \\
+ & $c=2$, 5 ticks & 0.26 & 0.04 [0.00, 0.09] & 0.23 [0.10, 0.39] & 0.12 & 0.09 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three findings follow. \emph{First, an agent's own display does move the price in ABIDES.} One tick behind the touch, every display moves the midpoint in its direction at both horizons, and at $c = 1$ and $c = 2$ the one-second effect is about what the MSFT and INTC fits predict. The fitted slopes are therefore a plausible size for small displays near the touch. \emph{Second, the effect does not grow with size.} From $c = 1$ to $c = 6$ the induced imbalance triples, but the one-second effect stays near 0.09 half-spreads in RMSC04; at $c = 6$ the intervals exclude both fitted predictions. The linear and fitted responses, which scale with imbalance, overstate what large displays earn. \emph{Third, depth away from the touch barely moves the price.} Five ticks back, the display moves the RMSC04 midpoint by 0.01 half-spreads at one second, with an interval that excludes both predictions. Displays near the touch are filled 5 to 9 lots per cycle against fewer than one five ticks back, so part of the near-touch effect may come from displayed orders absorbing trades rather than from agents reading the book. These findings motivate the \emph{near-touch} variant used below, in which only orders within three ticks of each side's best price enter $I$.
+
+\section{RESULTS}
+\label{sec:results}
+
+\subsection{Zero Alerts Can Be Built In}
+\label{sec:coupling}
+
+The scripted \emph{split probe} submits six 10-lot orders at one price in each cycle, executes two lots on the opposite side, and cancels whatever display survives; successive cycles alternate sides. On 40 paths under the step response, each split order passes the individual size check, and all sit at one price, so the individual and layer patterns flag none of the 40 episodes. The aggregate pattern flags all 40 when the sequence is admitted, with no gate or the per-order gate. Under the aggregate gate it flags none. That zero says nothing about the detector.
+
+\begin{proposition}[Gate--detector coupling]\label{prop:coupling}
+Suppose every order in a candidate group was admitted by the aggregate gate with multiple $m$, and the aggregate pattern alerts when the group's remaining quantity at the shared fill is at least $k \max_i d_i$. If $m < k$, the aggregate pattern never alerts on that group.
+\end{proposition}
+
+\begin{proof}
+Let $j$ be the last group order admitted. At its admission the gate requires the remaining same-side quantity, including $q_j$, to be at most $m d_j \le m \max_i d_i$. Earlier orders can only lose quantity afterwards, through fills or cancellation, so the remaining quantity at the shared fill is also at most $m \max_i d_i < k \max_i d_i$.
+\end{proof}
+
+With $k = 3$ and the default $m = 2$, the zero alert count under the aggregate gate is guaranteed. The same coupling holds between self-match prevention in the gates and the self-match detector. In general, when a gate keeps the tested quantity strictly below a detector's threshold, the absence of that alert measures the gate's restriction, and a simulation study that reports alerts under gated conditions must say so.
+
+\subsection{Detection: A Searching Adversary Evades the Rules}
+\label{sec:adversary}
+
+The split probe is a script we wrote. Here a search chooses the strategy. The adversary chooses a split-order schedule from a family with six parameters: the number of orders (2 to 8), total displayed quantity (10 to 80 lots), how far behind the touch the orders rest (0 to 5 ticks), the gaps between submissions, how the orders' lifetimes overlap (full, staggered, or disjoint), and the delay before a 2-lot execution on the opposite side. Each candidate is scored on 10 training paths by its mean $D$ minus 100 times its fraction of episodes with a conduct alert, so any schedule prone to alerts loses. The search draws 40 random candidates, then makes 40 single-parameter local moves, keeping each improvement. The selected schedule is scored on 100 held-out paths. We run a separate search for each of four controls (no gate, the per-order gate, and the aggregate cap at $m = 2$ and $m = 1$) and each of six responses, with the throttle on (Table~\ref{tab:adversary}).
+
+\begin{table}[htb]
+\centering
+\caption{Held-out mean $D$, in tick-lots per session, of the schedule the search selected for each control and response, over 100 held-out paths (seeds 9100--9199). Brackets are 95\% bootstrap intervals. No held-out episode in any cell raised a conduct alert.}
+\label{tab:adversary}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllll}
+\toprule
+\textbf{Response} & \textbf{No gate} & \textbf{Per-order} & \textbf{Aggregate, $m = 2$} & \textbf{Aggregate, $m = 1$} \\
+\midrule
+Step, $t = 0.4$ & 0.00 [0.00, 0.00] & 0.00 [0.00, 0.00] & 0.00 [0.00, 0.00] & 0.00 [0.00, 0.00] \\
+Step, $t = 0.2$ & 48.00 [48.00, 48.00] & 48.00 [48.00, 48.00] & 48.00 [48.00, 48.00] & 0.00 [0.00, 0.00] \\
+Linear, $\kappa = 1$ & 9.78 [9.26, 10.30] & 8.24 [7.62, 8.88] & 6.14 [5.60, 6.70] & 3.32 [2.86, 3.80] \\
+Fitted, MSFT & 2.84 [2.42, 3.28] & 3.14 [2.68, 3.60] & 2.68 [2.30, 3.06] & 1.37 [0.97, 1.76] \\
+Fitted, INTC & 2.00 [1.64, 2.38] & 2.68 [2.26, 3.12] & 2.00 [1.62, 2.38] & 1.10 [0.82, 1.38] \\
+Fitted, AAPL & 0.00 [0.00, 0.00] & 0.12 [0.04, 0.22] & 0.04 [0.00, 0.10] & 0.04 [0.00, 0.10] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{The conduct rules do not stop a searching adversary.} With no gate and $\kappa = 1$, the fixed six-by-ten probe earns 12.06 tick-lots per session (95\% CI 11.38 to 12.72) but alerts on all 100 held-out paths. The searched schedule keeps 9.78, about 81\% of that gain, with no alerts. It places two 40-lot orders, one and five ticks behind the touch, and cancels the first before submitting the second, so the only order live at the execution sits outside the rules' three-tick distance condition. Under the one-tick fits, the fixed probe earns 4.32 (INTC) and 5.86 (MSFT) with an alert on every path, and the search finds alert-free schedules earning 2.00 and 2.84. The step responses give all-or-nothing results that follow from the threshold: with three intact background levels and a one-sided display of $mL$ lots, $I = m/(6+m)$, so the step response activates exactly when $m > 6t/(1-t)$.
+
+\emph{Robustness.} We fixed further checks in one plan before running them. Under the near-touch response the search still finds alert-free schedules under every control: 7.30 tick-lots under $\kappa = 1$, 2.84 under the MSFT fit, and 2.42 under the INTC fit with no gate, with no conduct alert on any held-out path; in eight of these nine cells the selected schedule rests all its orders one to three ticks behind the touch. The evasion therefore does not depend on depth outside the fitted window. Under the tick mapping, the searched gains for AAPL and MSFT become similar (0.88 and 1.52 with no gate, 0.96 and 1.12 under $m = 2$), so the contrast between wide-spread and one-tick stocks in Table~\ref{tab:adversary} is an artefact of the half-spread mapping. Restarting each search with three independent search seeds changes the held-out gain by up to a factor of 1.6. The searched gains are lower bounds from an unstable search, which is why we score them on held-out paths.
+
+\emph{Real price paths.} The simulator's fundamental lacks the heavy tails and volatility clustering of real prices: real 60-second returns are two to four times as volatile and have excess kurtosis of 1 to 4, against $-0.5$ in the simulator. We therefore replaced the fundamental with the real mid-price path of 30 consecutive 740-second windows of each LOBSTER sample, rounded to whole half-spreads, keeping the noise and response streams. Replayed unchanged, the schedules selected on synthetic paths keep their gains (2.67 under the MSFT fit with no gate, against 2.84 synthetic; 9.73 under $\kappa = 1$, against 9.78), but the ungated ones now alert in 16 to 23 of 30 windows, because larger price moves bring displayed orders into the path of the schedule's own executions or within the spoofing distance. Rerunning the search on the real paths with three-fold cross-fitting, so that every window gets one out-of-sample score, brings ungated alerts down to 3 or 4 of 30 windows. Under the MSFT fit the gain survives (2.64, interval 0.70 to 6.05); under $\kappa = 1$ it falls to 2.70, so avoiding alerts on volatile paths costs about 70\% of the gain; under the INTC fit no gain is detectable. The per-order gate and the $m = 2$ cap still leave a positive gain under both fits.
+
+\subsection{Baseline Detectors}
+\label{sec:baselines}
+
+We wrote the conduct rules, so their failure could simply reflect a weak rule. We therefore add two baselines. The first is an order-to-trade proxy, motivated by RTS 9 \cite{eu2017rts9} but not an implementation of it: submissions plus cancellations divided by the greater of one and the fill count. The second is a logistic-regression detector, following the detection-evasion setup of \citeN{wang2020adversarial}, on seven per-session features of the order stream (cancelled share of displayed quantity, log order-to-trade ratio, peak display relative to reference depth, cancellations near own fills, fast cancellations, passive fill share, and aggressor share). It is trained on 600 sessions of random schedules from the family and 50 sessions of the legitimate scripts. Each threshold allows at most 5\% false alerts on legitimate training sessions (Table~\ref{tab:baselines}).
+
+\begin{table}[htb]
+\centering
+\caption{Sessions that alert on held-out seeds 9100--9199. Legitimate columns are false alerts; searched schedules are the 24 of Table~\ref{tab:adversary}, each on 100 paths.}
+\label{tab:baselines}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Detector} & \textbf{Large maker} & \textbf{Other legitimate} & \textbf{Random schedules} & \textbf{Searched schedules} \\
+\midrule
+Conduct rules & 0/100 & 0/400 & 64/100 & 0/2,400 \\
+Order-to-trade ratio & 22/100 & 1/400 & 99/100 & 1,816/2,400 \\
+Learned & 15/100 & 0/400 & 100/100 & 2,400/2,400 \\
+Any of the three & 23/100 & 1/400 & 100/100 & 2,400/2,400 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The learned detector alone flags all 2,400 held-out sessions of the searched schedules, at the price of flagging 15 of 100 sessions of the large maker, which replaces its quotes often. Combining detectors adds no detections but raises those false alerts to 23. The learned detector puts its largest weight on the aggressor share, because every schedule in the family executes with a market order while the legitimate scripts trade passively, and it is trained on the same family. Its perfect recall is therefore an in-distribution result. A search that must evade all three detectors finds no alert-free schedule, but with larger executions per cycle its schedules earn several times the gains above, so the gains of Table~\ref{tab:adversary} are per two-lot execution, not a ceiling.
+
+\subsection{Prevention Depends on the Adversary and the Response}
+\label{sec:prevention}
+
+Every selected schedule in this section is alert-free on every held-out path, so alerts cannot distinguish the controls; $D$ can. Under $\kappa = 1$, the cap at $m = 2$ cuts the searched gain from 9.78 to 6.14, and $m = 1$ cuts it to 3.32 (Table~\ref{tab:adversary}). Under the INTC and MSFT fits, $m = 2$ leaves the gain essentially unchanged in the first search, and $m = 1$ roughly halves it.
+
+A modest search can miss better schedules, so we ran two stronger ones on these nine cells. A random search with three times the budget, 20 training seeds, and 200 new held-out seeds barely moves the $\kappa = 1$ results (9.98, 6.02, and 3.33), but under the fits it finds better ungated schedules: 5.03 (4.65 to 5.41) for MSFT, against 2.84. A policy gradient, with one softmax distribution per schedule parameter updated by REINFORCE, brings no advantage at the random search's budget of 80 samples; with 800 samples it finds 4.86 (4.28 to 5.44) for MSFT and 3.32 (2.88 to 3.74) for INTC with no gate, but little more under the caps. Comparing the highest held-out gains across searches, the $m = 2$ cap reduces the gain by about 44\% (MSFT), 39\% (INTC), and 37\% ($\kappa = 1$), and $m = 1$ by 59 to 67\%. These maxima were selected after inspecting held-out scores and come from test sets of different sizes, so the ratios are descriptive comparisons of best observed scores, not paired estimates.
+
+The response model matters at least as much as the search. The cap works by limiting display size, and the linear and fitted responses reward size in proportion to the imbalance it creates. In ABIDES a display six times reference depth moves the price no more than one at reference depth, and depth five ticks back barely moves it (Section~\ref{sec:abides}). Under the near-touch response, which ABIDES supports over the default, the $m = 2$ cap removes 16\% of the $\kappa = 1$ gain, 24\% of the INTC gain, and none of the MSFT gain, while $m = 1$ removes roughly half. If real markets behave like ABIDES, the share a cap removes is smaller than the default response suggests, and a simulation study of size caps should report it under more than one response shape.
+
+\subsection{Cost to Legitimate Traders}
+\label{sec:cost}
+
+Legitimate scripts gain from the response too. Under the MSFT fit, the patient maker's $D$ is 10.7 (4.2 to 17.5) tick-lots with all depth and 20.0 (13.2 to 27.3) under the near-touch response, larger than any searched schedule's. $D$ therefore measures how much a strategy benefits from the price response, not whether it manipulates, and a cap that removes the gain from displayed depth also removes part of the patient maker's.
+
+We scored the legitimate scripts with standard execution-quality measures on 100 new seeds under the MSFT fit, paired by seed. The cap at $m = 2$ leaves both executors and the small maker unaffected: fill rates move by less than 0.1 percentage points and shortfall by less than 0.003 ticks per lot. For the large maker the throttle, not the cap, removes volume: with it the maker loses 5.7 lots (9\%) and 2.5 tick-lots of P\&L ($-5.3$ to 0.3); with the cap alone its volume rises slightly and its P\&L change is indistinguishable from zero. In both arms its edge per lot falls by 0.11 to 0.12 ticks while its 60-second markout improves slightly: the cap moves its quotes away from the best price. The patient maker loses 31\% of its volume, but its P\&L change is indistinguishable from zero and its mean absolute inventory falls by 8.9 lots. A volume-based cost would rank this as the largest harm. The stricter cap, $m = 1$, is costly wherever it binds: the scheduled executor fills 20 percentage points less of its parent order and both large makers are shut out almost entirely. Lost volume can thus both overstate and understate a control's cost, and the false alerts of Section~\ref{sec:baselines} fall on the same active maker that bears the throttle cost.
+
+\section{LIMITATIONS AND CONCLUSIONS}
+\label{sec:conclusion}
+
+The simulator has one account, one instrument, three replenishing levels with constant depth, and no latency, strategic background traders, or cross-venue routing. The fitted response is a predictive regression on five stocks on one day in 2012, its strength depends on the unit mapping, and it does not identify the causal effect of a trader's own orders. ABIDES suggests that effect is close to the fit for small displays near the touch and smaller otherwise, but ABIDES is itself a model, with one-tick spreads and agents whose rules we did not choose, so it bounds the shape of the response rather than calibrating it. The strategies, labels, and detectors came from one development process; the adversaries search one six-parameter family in which every schedule executes with a market order, so passive and mixed strategies are untested, and the searched gains are lower bounds.
+
+Within those limits, the simulation shows three things a control evaluation should report. A zero alert count under a gate can be a property of the gate, and Proposition~\ref{prop:coupling} says when. An adaptive search evades fixed conduct rules that catch a scripted probe on every path, and a detector that catches the search pays for it in false alerts on a legitimate maker. And the economic value of a size cap depends on the price-response model at least as much as on the cap, so it should be reported under several response shapes, checked against an independent market model where possible. TradeGauntlet makes these comparisons replayable. Stronger evidence would require independently authored scenarios, passive and mixed adversaries, a common untouched test set for policies selected across search methods, and a response fitted on more days and checked in richer markets.
+
+\section*{ACKNOWLEDGMENTS}
+
+Code, saved results, and reproduction instructions are in the repository \url{https://github.com/tokencraftdata/agentic-compliance}. Every experiment has plan, run, and verify commands, and the evidence reported here is archived at commit \texttt{a0d736f}. Anthropic Claude Code and OpenAI Codex assisted with writing the simulation code, tests, and analysis scripts, with literature checks, and with drafting and editing the manuscript. No language model was called in any experiment reported here. The authors reviewed all generated material and are responsible for the methods, results, and references.
+
+\footnotesize
+
+\bibliographystyle{wsc}
+\bibliography{references}
+
+\section*{AUTHOR BIOGRAPHIES}
+
+\noindent {\bf SANDIP NANDI} is an independent researcher. [Research interests and email address to be added.]\\
+
+\noindent {\bf AISHWARYA BOSE} is an independent researcher. [Research interests and email address to be added.]\\
+
+\noindent {\bf APURBA BOSE} is an independent researcher. [Research interests and email address to be added.]\\
+
+\noindent {\bf SOOVADEEP BAKSHI} is an independent researcher. [Research interests and email address to be added.]
+
+\end{document}
