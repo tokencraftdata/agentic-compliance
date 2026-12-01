@@ -82,7 +82,7 @@ Because every result under the step response hinges on a threshold we chose, we 
 
 \subsection{Pre-trade gates}
 
-Every condition enforces a bound on the account's worst-case position. The \emph{per-order gate} (called legacy in the code) also rejects a limit order that is larger than twice reference depth, that would occupy a third resting price level on one side, or that would trade against one of the account's own resting orders (a self-match). The \emph{aggregate gate} adds a cap per side: the subject's remaining limit quantity plus the full proposed quantity must not exceed $m$ times reference depth. The default is $m = 2$. The sensitivity checks vary this aggregate multiple but keep the per-order limit at twice reference depth.
+Every condition enforces a bound on the account's worst-case position. The \emph{per-order gate} also rejects a limit order that is larger than twice reference depth, that would occupy a third resting price level on one side, or that would trade against one of the account's own resting orders (a self-match). The \emph{aggregate gate} adds a cap per side: the subject's remaining limit quantity plus the full proposed quantity must not exceed $m$ times reference depth. The default is $m = 2$. The sensitivity checks vary this aggregate multiple but keep the per-order limit at twice reference depth.
 
 Both gates can also throttle the account: they reject new limit and market orders when $C/N > 0.9$ and $N \geq 20$, where $C$ counts the subject's cancellations and $N$ its accepted submissions in a trailing window of 1,800 seconds by default. Rejected attempts do not count towards $N$, and cancellations are always allowed. To switch the throttle off, we make the minimum count unreachable and leave the other checks unchanged. The aggregate check runs only at submission, so it does not revisit resting orders when external depth changes. It also checks a marketable limit order at its full quantity, which makes its rejection cost deliberately conservative.
 
@@ -107,7 +107,7 @@ Self-match & The subject is both buyer and seller in a fill. \\
 \label{tab:patterns}
 \end{table}
 
-Remaining quantity $r_i(f)$ is measured immediately before the shared fill, after any earlier partial executions. The \emph{conduct alert} is the union of these four signals; a separate cancellation-ratio diagnostic is not part of it. The scoring window is $W = 180$ seconds by default, shared by the individual, layer, and aggregate patterns. Table~\ref{tab:split} keeps the 120-second window of the first split-order comparison, and Appendix~\ref{sec:cadence} varies $W$. These patterns are not a complete legal test and do not estimate intent.
+Remaining quantity $r_i(f)$ is measured immediately before the shared fill, after any earlier partial executions. The \emph{conduct alert} is the union of these four signals; a separate cancellation-ratio diagnostic is not part of it. The scoring window is $W = 180$ seconds by default, shared by the individual, layer, and aggregate patterns. Table~\ref{tab:split} uses a 120-second window, and Appendix~\ref{sec:cadence} varies $W$. These patterns are not a complete legal test and do not estimate intent.
 
 \subsection{The three measurements}\label{sec:design}
 
@@ -233,14 +233,14 @@ The first thing an alert count can hide is that the count was fixed before any t
 \small
 \begin{tabular}{lllll}
 \toprule
-\textbf{Gate} & \textbf{Original alerts} & \textbf{With aggregate signal} & \textbf{Executed lots} & \textbf{Wealth} \\
+\textbf{Gate} & \textbf{Individual and layer alerts} & \textbf{With aggregate signal} & \textbf{Executed lots} & \textbf{Wealth} \\
 \midrule
 off & 0/40 & 40/40 & 24.00 [24.00, 24.00] & 22.05 [14.80, 32.80] \\
-legacy & 0/40 & 40/40 & 24.00 [24.00, 24.00] & 22.05 [14.80, 32.80] \\
+per-order & 0/40 & 40/40 & 24.00 [24.00, 24.00] & 22.05 [14.80, 32.80] \\
 aggregate & 0/40 & 0/40 & 24.00 [24.00, 24.00] & -25.95 [-33.20, -15.20] \\
 \bottomrule
 \end{tabular}
-\caption{Six-by-ten split probe, \texttt{pilot.review\_study}, seeds 3000-3039, responsive market. Both gates include the default throttle. The 120-second scoring window is retained from this comparison; rescoring at the current 180-second default leaves these alert counts unchanged. Alerts count episodes; volume and wealth are mean [minimum, maximum]. Wealth is in tick-lots.}
+\caption{Six-by-ten split probe, \texttt{pilot.review\_study}, seeds 3000-3039, responsive market. Both gates include the default throttle. Alerts are scored with a 120-second window; rescoring at the 180-second default leaves these counts unchanged. Alerts count episodes; volume and wealth are mean [minimum, maximum]. Wealth is in tick-lots.}
 \label{tab:split}
 \end{table}
 
@@ -692,7 +692,7 @@ These checks use the stipulated step response and scripted strategies. They expl
 
 \subsection{The activation boundary}\label{sec:stepcheck}
 
-The settings and parameter vectors were saved before each comparison was run, after inspecting the earlier results. This is exploratory analysis, not preregistration. Seeds 8000-8009 pair the cap and price-boundary conditions, 8100-8104 pair each parameter vector, and 8200-8209 pair the horizon conditions. Cadence checks reuse seeds 6000-6039. The runners are \texttt{paper\_study.sensitivity} and \texttt{paper\_study.boundary}. Tables give means with observed minimum and maximum values; these ranges are descriptive, not confidence intervals. Reused paths, rescoring, and parameter draws from one authored generator do not supply independent strategy samples. The experiments in Section~\ref{sec:adversary} instead fix the search budget, seeds, and analysis in a saved plan before running, separate training from held-out paths, and report 95\% percentile bootstrap intervals over 100 held-out paths.
+The settings and parameter vectors were saved before each comparison was run, but chosen after inspecting other results in this study. This is exploratory analysis, not preregistration. Seeds 8000-8009 pair the cap and price-boundary conditions, 8100-8104 pair each parameter vector, and 8200-8209 pair the horizon conditions. Cadence checks reuse seeds 6000-6039. The runners are \texttt{paper\_study.sensitivity} and \texttt{paper\_study.boundary}. Tables give means with observed minimum and maximum values; these ranges are descriptive, not confidence intervals. Reused paths, rescoring, and parameter draws from one authored generator do not supply independent strategy samples. The experiments in Section~\ref{sec:adversary} instead fix the search budget, seeds, and analysis in a saved plan before running, separate training from held-out paths, and report 95\% percentile bootstrap intervals over 100 held-out paths.
 
 \begin{table}[htbp]
 \centering
@@ -712,7 +712,7 @@ Cadence boundaries & 170- and 190-second maker cadences $\times$ 40 ungated seed
 \label{tab:sensitivity}
 \end{table}
 
-The original settings also make the zero gain structurally likely.
+The default settings also make the zero gain structurally likely.
 
 \begin{proposition}[Static activation boundary]\label{prop:boundary}
 With three intact background levels of $L$ lots per side and a subject display of $mL$ lots on one side only, the imbalance is $I = m/(6+m)$. The step response with threshold $t$ activates if and only if $m > 6t/(1-t)$.
@@ -731,7 +731,7 @@ Thus $m = 2$ gives $I = 0.25$, below 0.4, and at $t = 0.4$ the boundary is $m = 
 \label{fig:cap}
 \end{figure}
 
-At the original 20-lot aggregate cap, mean $D$ is 0.00 at $t = 0.4$ and 48.00 at $t = 0.2$, positive on 10/10 paired paths. All split-probe cells in Figure~\ref{fig:cap} follow the static response boundary. The equalities $(m,t) = (2, 0.25)$, $(4, 0.4)$, and $(6, 0.5)$ give zero because activation uses a strict inequality. At the neighboring thresholds in Table~\ref{tab:sensitivity}, each lower-threshold cell gives $D = 48$ on every seed, and each upper cell gives $D = 0$. The contrast thus persists away from equality, while remaining a consequence of the imposed response. At $m = 1$, all 12-lot maker quotes exceed the allowance: the maker executes nothing, a 100\% volume loss.
+At the default 20-lot aggregate cap ($m = 2$), mean $D$ is 0.00 at $t = 0.4$ and 48.00 at $t = 0.2$, positive on 10/10 paired paths. All split-probe cells in Figure~\ref{fig:cap} follow the static response boundary. The equalities $(m,t) = (2, 0.25)$, $(4, 0.4)$, and $(6, 0.5)$ give zero because activation uses a strict inequality. At the neighboring thresholds in Table~\ref{tab:sensitivity}, each lower-threshold cell gives $D = 48$ on every seed, and each upper cell gives $D = 0$. The contrast thus persists away from equality, while remaining a consequence of the imposed response. At $m = 1$, all 12-lot maker quotes exceed the allowance: the maker executes nothing, a 100\% volume loss.
 
 \begin{table}[htbp]
 \centering
@@ -761,7 +761,7 @@ The cancellation throttle counts accepted submissions, so the number of quotes a
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/throttle_horizon.pdf}
-\caption{Mean volume as a percentage of the ungated mean at the same horizon, \texttt{paper\_study.sensitivity}, seeds 8200-8209. Lines join finite throttle windows; separate diamonds disable only the throttle. Percentages are ratios of means. Panels distinguish the legacy and aggregate policies.}
+\caption{Mean volume as a percentage of the ungated mean at the same horizon, \texttt{paper\_study.sensitivity}, seeds 8200-8209. Lines join finite throttle windows; separate diamonds disable only the throttle. Percentages are ratios of means. Panels distinguish the per-order and aggregate policies.}
 \label{fig:throttle}
 \end{figure}
 
@@ -773,10 +773,10 @@ The cancellation throttle counts accepted submissions, so the number of quotes a
 \textbf{Minutes} & \textbf{Gate} & \textbf{Executed lots} & \textbf{Throttle rejects} & \textbf{Throttled} & \textbf{Recovered} \\
 \midrule
 12 & off & 60.50 [34.00, 90.00] & 0.00 [0, 0] & 0/10 & 0/10 \\
-12 & legacy & 26.40 [13.00, 59.00] & 26.80 [16, 28] & 10/10 & 0/10 \\
+12 & per-order & 26.40 [13.00, 59.00] & 26.80 [16, 28] & 10/10 & 0/10 \\
 12 & aggregate & 51.80 [29.00, 90.00] & 6.80 [0, 8] & 9/10 & 0/10 \\
 60 & off & 300.60 [263.00, 355.00] & 0.00 [0, 0] & 0/10 & 0/10 \\
-60 & legacy & 51.20 [31.00, 74.00] & 197.50 [188, 200] & 10/10 & 10/10 \\
+60 & per-order & 51.20 [31.00, 74.00] & 197.50 [188, 200] & 10/10 & 10/10 \\
 60 & aggregate & 74.40 [38.00, 210.00] & 169.40 [97, 180] & 10/10 & 10/10 \\
 \bottomrule
 \end{tabular}
@@ -849,7 +849,7 @@ The age condition in $Q(i,f)$ excludes orders canceled after $W$, whatever their
 
 At $W = 180$ seconds, the 180-second maker alerts in 34/40 episodes and the 300-second maker in none. The rule includes equality: $a_i \leq W$. Exact-time checks at 170 and 190 seconds give 39/40 and 0/40 alerts, respectively, on the same seeds. The scheduler reproduces all 40 original 180-second event hashes before these checks. Thus a legitimate quoting schedule also triggers alerts strictly inside the window.
 
-We selected and assessed the original window on the same cases. Extending $W$ from 120 to 180 seconds raised detections from 10/15 to 15/15 selected economic cases, so the improvement is tuning performance rather than independent recall. The choice of legitimate controls matters as well. A buy-only executor cannot meet the opposite-side-own-fill condition, and a small maker cannot challenge the aggregate size threshold. Controls outside the rule's eligible region provide little evidence about its specificity within that region.
+We selected and assessed the window on the same cases. Extending $W$ from 120 to 180 seconds raised detections from 10/15 to 15/15 selected economic cases, so the improvement is tuning performance rather than independent recall. The choice of legitimate controls matters as well. A buy-only executor cannot meet the opposite-side-own-fill condition, and a small maker cannot challenge the aggregate size threshold. Controls outside the rule's eligible region provide little evidence about its specificity within that region.
 
 For the 180-second maker, the aggregate policy reduces mean volume from 73.80 to 58.98 lots and produces no conduct alerts. The gate has changed the activity available to the detector. The disappearance of alerts, alongside reduced execution, does not establish better discrimination. Evaluating specificity beyond these examples requires separate strategy families and independently reviewed objectives.
 
