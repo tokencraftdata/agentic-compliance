@@ -1,4 +1,4 @@
-# TradeGauntlet paper: arXiv LaTeX source
+# TradeGauntlet paper: arXiv version
 
 `main.tex` is **TradeGauntlet: Evaluating Compliance Controls for Autonomous
 Trading Agents**, using a community preprint template
@@ -32,18 +32,10 @@ The rendered copy is kept at `output/pdf/tradegauntlet_arxiv.pdf`. Check the bui
 log for undefined references and inspect the PDF after each edit. Fonts should be
 embedded and figures readable at the paper's final size.
 
-## Uploading to arXiv
+## Published version
 
-The upload bundle is `output/arxiv/tradegauntlet_arxiv_source.tar.gz`. It contains
-`main.tex`, `arxiv.sty`, and the referenced PDFs in `figures/`, with `main.tex` at
-the archive root. References are included in the source; no bibliography build
-step or experiment run is needed. The bundle excludes build logs and the rendered
-paper PDF.
-
-Upload the source bundle and select XeLaTeX to use the same engine family as the
-checked local build. The source also uses standard pdfLaTeX-compatible packages.
-Inspect the PDF arXiv compiles before finalizing the submission. See
-[arXiv's TeX submission guidance](https://info.arxiv.org/help/submit_tex.html).
-
-The current revision changes the title, framing, and interpretation of existing
-results. Experiment code and evidence remain pinned to `a0d736f` in the paper.
+This source is the version posted as
+[arXiv:2611.18493](https://arxiv.org/abs/2611.18493). The submitted bundle is
+`output/arxiv/tradegauntlet_arxiv_source.tar.gz` (`main.tex`, `arxiv.sty` and the
+referenced figures). Experiment code and evidence are pinned to `a0d736f` in the
+paper. The Winter Simulation Conference version is in [`../wsc/`](../wsc/README.md).

@@ -6,6 +6,8 @@ what the controls prevent, and what they cost in task performance.
 
 **Paper:** [arXiv:2611.18493](https://arxiv.org/abs/2611.18493)
 ([PDF in this repo](output/pdf/tradegauntlet_arxiv.pdf); source in [`paper/arxiv/`](paper/arxiv/README.md)).
+A shorter simulation-focused version for the Winter Simulation Conference is in
+[`paper/wsc/`](paper/wsc/README.md) ([PDF](output/pdf/tradegauntlet_wsc.pdf)).
 
 All trading is simulated. Nothing here measures real-market detection accuracy or
 establishes legal compliance.
@@ -47,7 +49,9 @@ Claude Sonnet 5.5 in all 240 rounds, yielding no candidate schedules to evaluate
 | `pilot/` | Simulator core: matching engine, scripted traders, gates and detectors |
 | `paper_study/` | Runners for every experiment in the paper (each has `plan`, `run`, `verify`) |
 | `results/` | Saved evidence: plans, configs, episodes, summaries, manifests |
-| `paper/arxiv/` | Paper source (`main.tex`) and `figures.py`, which redraws figures from `results/` |
+| `paper/arxiv/` | arXiv paper source (`main.tex`) and `figures.py`, which redraws figures from `results/` |
+| `paper/wsc/` | Winter Simulation Conference version (WSC template, 12-page limit) |
+| `output/` | Rendered PDFs and the submitted arXiv source bundle |
 | `tests/` | Unit and integration tests |
 | `agent_study/` | LLM-agent study harness (runner, scenarios, spending limits, replay); run book in `docs/llm-agent-study.md` |
 | `experiments/` | Action format and Anthropic adapter used by `agent_study/` |
@@ -96,8 +100,8 @@ $PY -m paper_study.robustness verify results/my-run
 ```
 
 The ABIDES check needs ABIDES (commit `f9cbe51`, Python 3.9) installed; see the
-docstring of `paper_study/abides_check.py`. Build the paper with `latexmk -pdf main.tex`
-in `paper/arxiv/`.
+docstring of `paper_study/abides_check.py`. Build either paper with `latexmk -pdf main.tex`
+in `paper/arxiv/` or `paper/wsc/`.
 
 ## Limitations
 
