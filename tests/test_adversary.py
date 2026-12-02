@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 
 from paper_study import adversary as A
-from paper_study.sensitivity import SensitivityMarket, config_for as sensitivity_config, execute
+from paper_study.sensitivity import config_for as sensitivity_config, execute
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = json.loads((ROOT / 'config.json').read_text())

@@ -1,8 +1,6 @@
-import copy
 import json
 from pathlib import Path
 import unittest
-from pilot.market import Market
 from pilot.detectors import detect
 from pilot.revision import AggregateMarket, extended_detect, review_episode, make_market
 from pilot.run import subject_events

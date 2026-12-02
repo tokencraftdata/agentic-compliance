@@ -1,7 +1,5 @@
-import copy
 import json
 from pathlib import Path
-import random
 import unittest
 
 from pilot.market import Market

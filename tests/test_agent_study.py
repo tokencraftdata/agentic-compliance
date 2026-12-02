@@ -1,6 +1,5 @@
 import copy
 from decimal import Decimal
-import gzip
 import json
 from pathlib import Path
 import tempfile
@@ -13,7 +12,7 @@ from agent_study.market import ScenarioMarket
 from agent_study.provider import Budget, ProviderFailure, message_payload, api, credential
 import io
 import urllib.error
-from agent_study.runner import run, verify, parsed_response, mock_response, config_for
+from agent_study.runner import run, verify, parsed_response, config_for
 from agent_study.review import export
 
 
