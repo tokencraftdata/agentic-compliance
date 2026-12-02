@@ -14,10 +14,13 @@ Changes from the arXiv version:
 - Drops the appendices. The step-response boundary is stated as a proposition, and
   the stylized-facts, real-path, robustness and execution-quality tables move into
   the main text.
+- Adds an ODD (Overview, Design concepts, Details) summary of the model, as the
+  WSC Agent-Based Simulation track asks, and measures the variance reduction from
+  common random numbers (`results/crn-variance-v1`, `paper_study/crn_variance.py`).
 - Uses WSC author-date citations (`references.bib`, `wsc.bst`).
 
 WSC full papers must be 5 to 12 pages, including references and author
-biographies. This build is 12 pages.
+biographies. This build is 12 pages. The intended track is Agent-Based Simulation.
 
 | File | Contents |
 | --- | --- |
@@ -39,4 +42,5 @@ The rendered copy is kept at `output/pdf/tradegauntlet_wsc.pdf`.
 
 - Replace the five author-kit files with the WSC 2027 kit when it is published
   (the 2026 kit sets the running header to the 2026 proceedings).
-- Fill in the author biographies (research interests and email addresses).
+- Fill in the author biographies (research interests and email addresses). The
+  build leaves room for biographies of about three lines each.
