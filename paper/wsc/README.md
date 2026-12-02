@@ -12,11 +12,14 @@ Changes from the arXiv version:
 - Drops the LLM-agent study and the regulatory discussion; the companion preprint
   is cited for the LLM results.
 - Drops the appendices. The step-response boundary is stated as a proposition, and
-  the stylized-facts, real-path, robustness and execution-quality tables move into
-  the main text.
+  the real-path, robustness and execution-quality tables move into the main text.
 - Adds an ODD (Overview, Design concepts, Details) summary of the model, as the
   WSC Agent-Based Simulation track asks, and measures the variance reduction from
   common random numbers (`results/crn-variance-v1`, `paper_study/crn_variance.py`).
+- Scores the schedules from every adversary search on one shared, untouched
+  test set (`results/common-test-v1`, `paper_study/common_test.py`), so the cap
+  reductions are paired estimates.
+- States how the paper relates to the arXiv preprint, which it condenses.
 - Uses WSC author-date citations (`references.bib`, `wsc.bst`).
 
 WSC full papers must be 5 to 12 pages, including references and author

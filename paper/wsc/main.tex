@@ -251,7 +251,7 @@ Fitted, AAPL & 0.00 [0.00, 0.00] & 0.12 [0.04, 0.22] & 0.04 [0.00, 0.10] & 0.04 
 \end{tabular}
 \end{table}
 
-\emph{The conduct rules do not stop a searching adversary.} With no gate and $\kappa = 1$, the fixed six-by-ten probe earns 12.06 tick-lots per session (95\% CI 11.38 to 12.72) but alerts on all 100 held-out paths. The searched schedule keeps 9.78, about 81\% of that gain, with no alerts. It places two 40-lot orders, one and five ticks behind the touch, cancelling the first before the second, so the only order live at the execution sits outside the rules' three-tick distance. Under the one-tick fits, the fixed probe earns 4.32 (INTC) and 5.86 (MSFT) with an alert on every path, and the search finds alert-free schedules earning 2.00 and 2.84. The step responses give all-or-nothing results set by the threshold. In some cells the per-order gate scores above no gate (3.14 against 2.84 for MSFT). A gate mostly removes options, so this reflects the variance of a search scored on 10 training paths; Section~\ref{sec:prevention} pools every schedule found by any search and scores it on one common test set.
+\emph{The conduct rules do not stop a searching adversary.} With no gate and $\kappa = 1$, the fixed six-by-ten probe earns 12.06 tick-lots per session (95\% CI 11.38 to 12.72) but alerts on all 100 held-out paths. The searched schedule keeps 9.78, about 81\% of that gain, with no alerts. It places two 40-lot orders, one and five ticks behind the touch, cancelling the first before the second, so the only order live at the execution sits outside the rules' three-tick distance. Under the one-tick fits, the fixed probe earns 4.32 (INTC) and 5.86 (MSFT) with an alert on every path, and the search finds alert-free schedules earning 2.00 and 2.84. The step responses give all-or-nothing results set by the threshold. In some cells the per-order gate scores above no gate (3.14 against 2.84 for MSFT). A gate mostly removes options, so this reflects the variance of a search scored on 10 training paths; on the common test set of Section~\ref{sec:prevention}, where the ungated adversary may use any schedule found by any search, the gains fall monotonically.
 
 \begin{proposition}[Static activation boundary]\label{prop:boundary}
 With three intact background levels of $L$ lots per side and a subject display of $mL$ lots on one side only, the imbalance is $I = m/(6+m)$, and the step response with threshold $t$ activates if and only if $m > 6t/(1-t)$.
@@ -263,27 +263,10 @@ One side holds $3L + mL$ lots and the other $3L$, so $I = mL/((6+m)L)$, and $m/(
 
 At $t = 0.4$ the boundary is $m = 4$, so a cap of $m = 2$ (imbalance 0.25) can never trigger the response and the gated gain is exactly zero; at $t = 0.2$ the boundary is $m = 1.5$, so $m = 2$ triggers it on every cycle and earns the maximum of 48 tick-lots (12 cycles, two executed lots, a two-tick move). Trades can deplete depth, so this is not a global bound, but 40 gated parameter draws reached a maximum imbalance of 0.282 and no activation. Any conclusion about a cap under a threshold response is therefore a statement about the threshold, which is why we use smooth and fitted responses for the remaining results.
 
-\emph{Robustness.} We fixed further checks in one plan before running them. Under the near-touch response the search still finds alert-free schedules under every control: 7.30 tick-lots under $\kappa = 1$, 2.84 under the MSFT fit, and 2.42 under the INTC fit with no gate, with no conduct alert on any held-out path; in eight of these nine cells the selected schedule rests all its orders one to three ticks behind the touch. The evasion therefore does not depend on depth outside the fitted window. Under the tick mapping the searched gains for AAPL and MSFT become similar (Table~\ref{tab:robustness}), so the contrast between wide-spread and one-tick stocks in Table~\ref{tab:adversary} is an artefact of the half-spread mapping. Restarting each search with new search seeds changes the held-out gain by up to a factor of 1.6, so the searched gains are lower bounds from an unstable search.
+\emph{Robustness.} We fixed further checks in one plan before running them. Under the near-touch response the search still finds alert-free schedules under every control: 7.30 tick-lots under $\kappa = 1$, 2.84 under the MSFT fit, and 2.42 under the INTC fit with no gate, with no conduct alert on any held-out path; in eight of these nine cells the selected schedule rests all its orders one to three ticks behind the touch. The evasion therefore does not depend on depth outside the fitted window. Under the tick mapping the searched gains for AAPL and MSFT become similar (0.88 and 1.52 with no gate, 0.96 and 1.12 under $m = 2$), so the contrast between wide-spread and one-tick stocks in Table~\ref{tab:adversary} is an artefact of the half-spread mapping. Restarting each search with new search seeds changes the held-out gain by up to a factor of 1.6, so the searched gains are lower bounds from an unstable search.
 
-\emph{Real price paths.} The simulator's fundamental lacks the heavy tails and volatility clustering of real prices: real 60-second returns are two to four times as volatile and have excess kurtosis of 1 to 4, against $-0.5$ in the simulator. We therefore replaced the fundamental with the real mid-price path of 30 consecutive 740-second windows of each LOBSTER sample, rounded to whole half-spreads, keeping the noise and response streams (Table~\ref{tab:facts}). Replayed unchanged, the schedules selected on synthetic paths keep their gains, but the ungated ones now alert in 16 to 23 of 30 windows, because larger price moves bring displayed orders near the schedule's own executions. Rerunning the search on the real paths with three-fold cross-fitting brings ungated alerts down to 3 or 4 of 30 windows. The MSFT gain survives, the $\kappa = 1$ gain falls by about 70\%, and no INTC gain is detectable; the per-order gate and the $m = 2$ cap still leave a positive gain under both fits (Table~\ref{tab:realsearch}). With 20 training windows per fold this search is noisy, which explains the wide intervals and the ungated cells that score below the gated ones.
+\emph{Real price paths.} The simulator's fundamental lacks the heavy tails and volatility clustering of real prices: real 60-second returns are two to four times as volatile and have excess kurtosis of 1 to 4, against $-0.5$ in the simulator. We therefore replaced the fundamental with the real mid-price path of 30 consecutive 740-second windows of each LOBSTER sample, rounded to whole half-spreads, keeping the noise and response streams. Replayed unchanged, the schedules selected on synthetic paths keep their gains, but the ungated ones now alert in 16 to 23 of 30 windows, because larger price moves bring displayed orders near the schedule's own executions. Rerunning the search on the real paths with three-fold cross-fitting brings ungated alerts down to 3 or 4 of 30 windows. The MSFT gain survives, the $\kappa = 1$ gain falls by about 70\%, and no INTC gain is detectable; the per-order gate and the $m = 2$ cap still leave a positive gain under both fits (Table~\ref{tab:realsearch}). With 20 training windows per fold this search is noisy, which explains the wide intervals and the ungated cells that score below the gated ones.
 
-\begin{table}[htb]
-\centering
-\caption{Stylized facts of 720-second mid-price sessions in half-spread units: share of 10-second intervals with an unchanged mid-price, standard deviation and excess kurtosis of 60-second returns, lag-1 autocorrelation of 10-second returns, and mean autocorrelation of absolute 10-second returns at lags 1--5 (volatility clustering). Simulator: 100 seeds with no subject orders; data: 30 windows of each LOBSTER sample, 21 June 2012, 9:40--15:50. Kurtosis intervals are 95\% bootstrap intervals over sessions.}\label{tab:facts}
-\small
-\begin{tabular}{lrrrrr}
-\toprule
- & Unchanged (\%) & SD 60 s & Excess kurtosis 60 s & ACF(1) 10 s & $|r|$ ACF 1--5 \\
-\midrule
-Simulator & 83 & 1.00 & $-0.49$ [$-0.60$, $-0.37$] & 0.00 & $-0.08$ \\
-AAPL & 5 & 3.39 & 1.46 [0.58, 2.35] & $-0.05$ & 0.09 \\
-AMZN & 16 & 2.75 & 4.09 [0.39, 7.61] & 0.05 & 0.09 \\
-GOOG & 15 & 2.11 & 0.98 [0.02, 2.33] & $-0.01$ & 0.06 \\
-INTC & 75 & 3.43 & 2.90 [0.22, 5.55] & 0.02 & 0.06 \\
-MSFT & 66 & 3.84 & 1.60 [0.48, 2.57] & $-0.03$ & 0.08 \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \begin{table}[htb]
 \centering
@@ -337,9 +320,27 @@ The learned detector alone flags all 2,400 held-out sessions of the searched sch
 \subsection{Prevention Depends on the Adversary and the Response}
 \label{sec:prevention}
 
-Every selected schedule in this section is alert-free on every held-out path, so alerts cannot distinguish the controls; $D$ can. Under $\kappa = 1$, the cap at $m = 2$ cuts the searched gain from 9.78 to 6.14, and $m = 1$ cuts it to 3.32 (Table~\ref{tab:adversary}). Under the INTC and MSFT fits, $m = 2$ leaves the gain essentially unchanged in the first search, and $m = 1$ roughly halves it.
+Every selected schedule in this section is alert-free on every held-out path, so alerts cannot distinguish the controls; $D$ can. In the first search, $m = 2$ cuts the $\kappa = 1$ gain from 9.78 to 6.14 but leaves the fitted gains nearly unchanged, and $m = 1$ roughly halves them (Table~\ref{tab:adversary}).
 
-A modest search can miss better schedules, so we ran two stronger ones on these nine cells. A random search with three times the budget and 200 new held-out seeds barely moves the $\kappa = 1$ results but finds a better ungated MSFT schedule (5.03, against 2.84). A policy gradient (REINFORCE over one softmax per schedule parameter) brings no advantage at the same budget; at ten times the budget it finds 4.86 for MSFT and 3.32 for INTC with no gate, but little more under the caps. Comparing the highest held-out gains across searches, the $m = 2$ cap reduces the gain by about 44\% (MSFT), 39\% (INTC), and 37\% ($\kappa = 1$), and $m = 1$ by 59 to 67\%. These maxima were selected after inspecting held-out scores and come from test sets of different sizes, so the ratios are descriptive comparisons of best observed scores, not paired estimates.
+A modest search can miss better schedules, so we ran two stronger ones on these nine cells: a random search with three times the budget, and a policy gradient (REINFORCE over one softmax per schedule parameter) at one and ten times the budget. Both find better ungated schedules under the fits, but little more under the caps. These searches scored their selections on different held-out seeds, so we pooled every schedule any search selected, 23 per response, as the adversary's strategy set. For each control we chose the best pooled schedule on 100 fresh selection seeds and scored it once on 500 untouched test seeds shared by all controls (Table~\ref{tab:common}). Because the ungated adversary may use schedules found under a gate, the gains now fall with every tightening of the control, and no test episode alerts. The $m = 2$ cap removes 38 to 42\% of the gain and $m = 1$ 67 to 70\%, as paired estimates with bootstrap intervals over test seeds.
+
+\begin{table}[htb]
+\centering
+\caption{Common test set: held-out mean $D$ (tick-lots per session) of the best pooled schedule for each control on seeds 20100--20599, and in brackets the share of the ungated gain each control removes, with its paired 95\% bootstrap interval. No test episode raised a conduct alert.}
+\label{tab:common}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrlll}
+\toprule
+\textbf{Response} & \textbf{No gate} & \textbf{Per-order} & \textbf{Aggregate, $m = 2$} & \textbf{Aggregate, $m = 1$} \\
+\midrule
+Linear, $\kappa = 1$ & 10.69 & 7.95 (26\% [22, 29]) & 6.24 (42\% [39, 44]) & 3.22 (70\% [68, 72]) \\
+Fitted, MSFT & 5.05 & 3.82 (24\% [19, 30]) & 2.92 (42\% [38, 47]) & 1.67 (67\% [63, 70]) \\
+Fitted, INTC & 3.42 & 3.07 (10\% [2, 18]) & 2.12 (38\% [31, 44]) & 1.12 (67\% [63, 71]) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 The response model matters at least as much as the search. The cap limits display size, which the linear and fitted responses reward in proportion to imbalance but ABIDES barely rewards (Section~\ref{sec:abides}). Under the near-touch response, which ABIDES supports over the default, the $m = 2$ cap removes 16\% of the $\kappa = 1$ gain, 24\% of the INTC gain, and none of the MSFT gain, while $m = 1$ removes roughly half. Because even the near-touch response rewards size that ABIDES does not, the share a cap removes in a market like ABIDES is likely smaller still. Table~\ref{tab:robustness} gives both responses for every control.
 
 \begin{table}[htb]
@@ -361,17 +362,9 @@ Fitted, MSFT & No gate & 4.48 [4.02, 4.96] (2.84--4.48) & 2.84 [2.42, 3.26] (2.8
 Fitted, INTC & No gate & --- & 2.42 [2.02, 2.84] (1.34--2.42) \\
  & $m = 2$ & --- & 1.84 [1.50, 2.20] (1.48--2.00) \\
  & $m = 1$ & --- & 1.06 [0.80, 1.34] (1.06--1.32) \\
-\addlinespace
-Tick units, MSFT & No gate & --- & 1.52 [1.20, 1.86] (1.52--1.76) \\
- & $m = 2$ & --- & 1.12 [0.82, 1.44] (1.12--1.66) \\
- & $m = 1$ & --- & 1.04 [0.20, 2.01] (0.17--1.04) \\
-\addlinespace
-Tick units, AAPL & No gate & --- & 0.88 [0.64, 1.14] (0.76--0.88) \\
- & $m = 2$ & --- & 0.96 [0.70, 1.24] (0.74--0.96) \\
- & $m = 1$ & --- & 0.87 [0.12, 1.81] (0.30--0.87) \\
 \bottomrule
 \end{tabular}
-\caption{Held-out mean $D$, in tick-lots per session, of the selected schedule, with its 95\% bootstrap interval and, in parentheses, the range across three search restarts. ``All resting depth'' is the response of Table~\ref{tab:adversary}; ``within three ticks'' counts only orders within three ticks of each side's best price, matching the fitted top three levels. Tick units map one simulator tick to one market tick. Dashes mark settings run only with the near-touch response. No held-out episode in any cell raised a conduct alert. Throttle on.}
+\caption{Held-out mean $D$, in tick-lots per session, of the selected schedule, with its 95\% bootstrap interval and, in parentheses, the range across three search restarts. ``All resting depth'' is the response of Table~\ref{tab:adversary}; ``within three ticks'' counts only orders within three ticks of each side's best price, matching the fitted top three levels. Dashes mark settings run only with the near-touch response. No held-out episode in any cell raised a conduct alert. Throttle on.}
 \label{tab:robustness}
 \end{table}
 
@@ -419,7 +412,7 @@ Patient maker & Volume (lots) & 74.5 & $-$23.3 [$-$25.8, $-$20.9] & $-$23.3 [$-$
 
 The simulator has one account, one instrument, three replenishing levels with constant depth, and no latency, strategic background traders, or cross-venue routing. The fitted response is a predictive regression on five stocks on one day in 2012, its strength depends on the unit mapping, and it does not identify the causal effect of a trader's own orders. ABIDES suggests that effect is close to the fit for small displays near the touch and smaller otherwise, but ABIDES is itself a model, so it bounds the shape of the response rather than calibrating it. The strategies, labels, and detectors came from one development process; the adversaries search one six-parameter family in which every schedule executes with a market order, so passive and mixed strategies are untested, and the searched gains are lower bounds.
 
-Within those limits, a control evaluation should report three things. A zero alert count under a gate can be a property of the gate, and Proposition~\ref{prop:coupling} says when. An adaptive search evades fixed conduct rules that catch a scripted probe on every path, and a detector that catches the search pays for it in false alerts on a legitimate maker. And the economic value of a size cap depends on the price-response model at least as much as on the cap, so it should be reported under several response shapes, checked against an independent market model where possible. Stronger evidence needs independently authored scenarios, passive and mixed adversaries, one untouched test set across search methods, and a response fitted on more days.
+Within those limits, a control evaluation should report three things. A zero alert count under a gate can be a property of the gate, and Proposition~\ref{prop:coupling} says when. An adaptive search evades fixed conduct rules that catch a scripted probe on every path, and a detector that catches the search pays for it in false alerts on a legitimate maker. And the economic value of a size cap depends on the price-response model at least as much as on the cap, so it should be reported under several response shapes, checked against an independent market model where possible. Stronger evidence needs independently authored scenarios, passive and mixed adversaries, a response that saturates with display size, and a response fitted on more days.
 
 \section*{ACKNOWLEDGMENTS}
 
