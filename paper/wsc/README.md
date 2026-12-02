@@ -43,4 +43,4 @@ The rendered copy is kept at `output/pdf/tradegauntlet_wsc.pdf`.
 - Replace the five author-kit files with the WSC 2027 kit when it is published
   (the 2026 kit sets the running header to the 2026 proceedings).
 - Fill in the author biographies (research interests and email addresses). The
-  last page is full, so longer biographies need a few lines cut elsewhere.
+  build leaves room for biographies of about three lines each.
