@@ -34,6 +34,8 @@ embedded and figures readable at the paper's final size.
 
 ## Published version
 
-This source is the paper posted as
-[arXiv:2611.18493](https://arxiv.org/abs/2611.18493). The Winter Simulation
+Version 1 of this paper is
+[arXiv:2611.18493](https://arxiv.org/abs/2611.18493). This source is ahead of it:
+it adds the ODD model description, the common-random-numbers variance check and the
+common test set, and is intended as v2. The Winter Simulation
 Conference version is in [`../wsc/`](../wsc/README.md).

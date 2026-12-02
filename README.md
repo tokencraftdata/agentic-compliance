@@ -33,10 +33,12 @@ implemented conduct rules. The learned baseline alone catches all 2,400 tested
 searched episodes and flags 15/100 large-maker sessions. Combining detectors raises
 that false-alert count to 23/100 without improving recall on this test set.
 
-Aggregate caps reduce response-dependent gains unevenly. Their effect is smaller
-when only near-touch depth affects prices. The paper labels ratios of the highest
-held-out scores across search experiments as descriptive: those maxima were
-selected after examining test results and do not use a common final test set.
+On a common untouched test set (every searched schedule pooled, the best per
+control chosen on fresh seeds, then scored on 500 shared seeds), an aggregate cap
+at twice reference depth removes 38-42% of the response-dependent gain and a cap at
+reference depth 67-70%. The effect is smaller when only near-touch depth affects
+prices. Pairing every control on the same seeds cuts the variance of these
+comparisons 5- to 40-fold.
 
 The price response is fitted to five LOBSTER samples and its shape is checked in the
 ABIDES agent-based market. A separate adversarial prompt elicited refusals from
@@ -77,6 +79,7 @@ Main result folders:
 | `abides-response-v1` | Whether the agent's own display moves the ABIDES midpoint (1, 2, 5 s; RMSC04 and a thin book) |
 | `agent-llm-v1` | LLM-agent study: frozen protocols, replayable traces, paired contrasts (`report-*/contrasts.md`) |
 | `sensitivity-v1`, `boundary-v1` | Step-response mechanism checks (paper appendix) |
+| `*-v0.4`, `evasion-family-v0.5-window180`, `offline-v2`, `paper-review-v1`, `reviewer-diagnostics-v1.json` | Earlier scripted cohorts that the appendix tables and several runners read |
 
 ## Reproduce
 
