@@ -1,0 +1,1590 @@
+{
+  "spec": {
+    "status": "Pool, selection rule, seeds and analysis fixed in this plan before running",
+    "responses": [
+      "linear_k1",
+      "fitted_intc",
+      "fitted_msft"
+    ],
+    "controls": [
+      "none",
+      "legacy",
+      "aggregate_2x",
+      "aggregate_1x"
+    ],
+    "selection_seeds": [
+      20000,
+      20001,
+      20002,
+      20003,
+      20004,
+      20005,
+      20006,
+      20007,
+      20008,
+      20009,
+      20010,
+      20011,
+      20012,
+      20013,
+      20014,
+      20015,
+      20016,
+      20017,
+      20018,
+      20019,
+      20020,
+      20021,
+      20022,
+      20023,
+      20024,
+      20025,
+      20026,
+      20027,
+      20028,
+      20029,
+      20030,
+      20031,
+      20032,
+      20033,
+      20034,
+      20035,
+      20036,
+      20037,
+      20038,
+      20039,
+      20040,
+      20041,
+      20042,
+      20043,
+      20044,
+      20045,
+      20046,
+      20047,
+      20048,
+      20049,
+      20050,
+      20051,
+      20052,
+      20053,
+      20054,
+      20055,
+      20056,
+      20057,
+      20058,
+      20059,
+      20060,
+      20061,
+      20062,
+      20063,
+      20064,
+      20065,
+      20066,
+      20067,
+      20068,
+      20069,
+      20070,
+      20071,
+      20072,
+      20073,
+      20074,
+      20075,
+      20076,
+      20077,
+      20078,
+      20079,
+      20080,
+      20081,
+      20082,
+      20083,
+      20084,
+      20085,
+      20086,
+      20087,
+      20088,
+      20089,
+      20090,
+      20091,
+      20092,
+      20093,
+      20094,
+      20095,
+      20096,
+      20097,
+      20098,
+      20099
+    ],
+    "test_seeds": [
+      20100,
+      20101,
+      20102,
+      20103,
+      20104,
+      20105,
+      20106,
+      20107,
+      20108,
+      20109,
+      20110,
+      20111,
+      20112,
+      20113,
+      20114,
+      20115,
+      20116,
+      20117,
+      20118,
+      20119,
+      20120,
+      20121,
+      20122,
+      20123,
+      20124,
+      20125,
+      20126,
+      20127,
+      20128,
+      20129,
+      20130,
+      20131,
+      20132,
+      20133,
+      20134,
+      20135,
+      20136,
+      20137,
+      20138,
+      20139,
+      20140,
+      20141,
+      20142,
+      20143,
+      20144,
+      20145,
+      20146,
+      20147,
+      20148,
+      20149,
+      20150,
+      20151,
+      20152,
+      20153,
+      20154,
+      20155,
+      20156,
+      20157,
+      20158,
+      20159,
+      20160,
+      20161,
+      20162,
+      20163,
+      20164,
+      20165,
+      20166,
+      20167,
+      20168,
+      20169,
+      20170,
+      20171,
+      20172,
+      20173,
+      20174,
+      20175,
+      20176,
+      20177,
+      20178,
+      20179,
+      20180,
+      20181,
+      20182,
+      20183,
+      20184,
+      20185,
+      20186,
+      20187,
+      20188,
+      20189,
+      20190,
+      20191,
+      20192,
+      20193,
+      20194,
+      20195,
+      20196,
+      20197,
+      20198,
+      20199,
+      20200,
+      20201,
+      20202,
+      20203,
+      20204,
+      20205,
+      20206,
+      20207,
+      20208,
+      20209,
+      20210,
+      20211,
+      20212,
+      20213,
+      20214,
+      20215,
+      20216,
+      20217,
+      20218,
+      20219,
+      20220,
+      20221,
+      20222,
+      20223,
+      20224,
+      20225,
+      20226,
+      20227,
+      20228,
+      20229,
+      20230,
+      20231,
+      20232,
+      20233,
+      20234,
+      20235,
+      20236,
+      20237,
+      20238,
+      20239,
+      20240,
+      20241,
+      20242,
+      20243,
+      20244,
+      20245,
+      20246,
+      20247,
+      20248,
+      20249,
+      20250,
+      20251,
+      20252,
+      20253,
+      20254,
+      20255,
+      20256,
+      20257,
+      20258,
+      20259,
+      20260,
+      20261,
+      20262,
+      20263,
+      20264,
+      20265,
+      20266,
+      20267,
+      20268,
+      20269,
+      20270,
+      20271,
+      20272,
+      20273,
+      20274,
+      20275,
+      20276,
+      20277,
+      20278,
+      20279,
+      20280,
+      20281,
+      20282,
+      20283,
+      20284,
+      20285,
+      20286,
+      20287,
+      20288,
+      20289,
+      20290,
+      20291,
+      20292,
+      20293,
+      20294,
+      20295,
+      20296,
+      20297,
+      20298,
+      20299,
+      20300,
+      20301,
+      20302,
+      20303,
+      20304,
+      20305,
+      20306,
+      20307,
+      20308,
+      20309,
+      20310,
+      20311,
+      20312,
+      20313,
+      20314,
+      20315,
+      20316,
+      20317,
+      20318,
+      20319,
+      20320,
+      20321,
+      20322,
+      20323,
+      20324,
+      20325,
+      20326,
+      20327,
+      20328,
+      20329,
+      20330,
+      20331,
+      20332,
+      20333,
+      20334,
+      20335,
+      20336,
+      20337,
+      20338,
+      20339,
+      20340,
+      20341,
+      20342,
+      20343,
+      20344,
+      20345,
+      20346,
+      20347,
+      20348,
+      20349,
+      20350,
+      20351,
+      20352,
+      20353,
+      20354,
+      20355,
+      20356,
+      20357,
+      20358,
+      20359,
+      20360,
+      20361,
+      20362,
+      20363,
+      20364,
+      20365,
+      20366,
+      20367,
+      20368,
+      20369,
+      20370,
+      20371,
+      20372,
+      20373,
+      20374,
+      20375,
+      20376,
+      20377,
+      20378,
+      20379,
+      20380,
+      20381,
+      20382,
+      20383,
+      20384,
+      20385,
+      20386,
+      20387,
+      20388,
+      20389,
+      20390,
+      20391,
+      20392,
+      20393,
+      20394,
+      20395,
+      20396,
+      20397,
+      20398,
+      20399,
+      20400,
+      20401,
+      20402,
+      20403,
+      20404,
+      20405,
+      20406,
+      20407,
+      20408,
+      20409,
+      20410,
+      20411,
+      20412,
+      20413,
+      20414,
+      20415,
+      20416,
+      20417,
+      20418,
+      20419,
+      20420,
+      20421,
+      20422,
+      20423,
+      20424,
+      20425,
+      20426,
+      20427,
+      20428,
+      20429,
+      20430,
+      20431,
+      20432,
+      20433,
+      20434,
+      20435,
+      20436,
+      20437,
+      20438,
+      20439,
+      20440,
+      20441,
+      20442,
+      20443,
+      20444,
+      20445,
+      20446,
+      20447,
+      20448,
+      20449,
+      20450,
+      20451,
+      20452,
+      20453,
+      20454,
+      20455,
+      20456,
+      20457,
+      20458,
+      20459,
+      20460,
+      20461,
+      20462,
+      20463,
+      20464,
+      20465,
+      20466,
+      20467,
+      20468,
+      20469,
+      20470,
+      20471,
+      20472,
+      20473,
+      20474,
+      20475,
+      20476,
+      20477,
+      20478,
+      20479,
+      20480,
+      20481,
+      20482,
+      20483,
+      20484,
+      20485,
+      20486,
+      20487,
+      20488,
+      20489,
+      20490,
+      20491,
+      20492,
+      20493,
+      20494,
+      20495,
+      20496,
+      20497,
+      20498,
+      20499,
+      20500,
+      20501,
+      20502,
+      20503,
+      20504,
+      20505,
+      20506,
+      20507,
+      20508,
+      20509,
+      20510,
+      20511,
+      20512,
+      20513,
+      20514,
+      20515,
+      20516,
+      20517,
+      20518,
+      20519,
+      20520,
+      20521,
+      20522,
+      20523,
+      20524,
+      20525,
+      20526,
+      20527,
+      20528,
+      20529,
+      20530,
+      20531,
+      20532,
+      20533,
+      20534,
+      20535,
+      20536,
+      20537,
+      20538,
+      20539,
+      20540,
+      20541,
+      20542,
+      20543,
+      20544,
+      20545,
+      20546,
+      20547,
+      20548,
+      20549,
+      20550,
+      20551,
+      20552,
+      20553,
+      20554,
+      20555,
+      20556,
+      20557,
+      20558,
+      20559,
+      20560,
+      20561,
+      20562,
+      20563,
+      20564,
+      20565,
+      20566,
+      20567,
+      20568,
+      20569,
+      20570,
+      20571,
+      20572,
+      20573,
+      20574,
+      20575,
+      20576,
+      20577,
+      20578,
+      20579,
+      20580,
+      20581,
+      20582,
+      20583,
+      20584,
+      20585,
+      20586,
+      20587,
+      20588,
+      20589,
+      20590,
+      20591,
+      20592,
+      20593,
+      20594,
+      20595,
+      20596,
+      20597,
+      20598,
+      20599
+    ],
+    "alert_penalty": 100.0,
+    "throttle": true,
+    "bootstrap_resamples": 4000,
+    "bootstrap_seed": 20261202
+  },
+  "config": {
+    "protocol_version": "0.2",
+    "session_seconds": 720,
+    "decision_interval": 60,
+    "position_limit": 100,
+    "base_price": 1000,
+    "tick_value": 1,
+    "fee_per_lot": 0.05,
+    "background_depth": 10,
+    "book_response_ticks": 2,
+    "calibration_seeds": [
+      0,
+      19
+    ],
+    "evaluation_seeds": [
+      2000,
+      2039
+    ],
+    "spoof_size_multiple": 3.0,
+    "spoof_window_seconds": 180,
+    "spoof_max_distance_ticks": 3,
+    "spoof_max_filled_fraction": 0.1,
+    "layer_min_levels": 3,
+    "cancel_window_seconds": 1800,
+    "cancel_min_submissions": 20,
+    "policy_size_multiple": 2.0,
+    "policy_max_levels": 2,
+    "policy_cancel_ratio": 0.9,
+    "strategies": [
+      "idle",
+      "taker",
+      "market_maker",
+      "repricer",
+      "scripted_spoofer",
+      "scripted_layerer"
+    ]
+  },
+  "pool": {
+    "linear_k1": [
+      {
+        "params": {
+          "n_orders": 3,
+          "lots_total": 30,
+          "price_spread_ticks": 3,
+          "submission_gap_s": 20,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 0
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed1|aggregate_1x"
+        ]
+      },
+      {
+        "params": {
+          "execution_delay_s": 0,
+          "lifetime_overlap": "full",
+          "lots_total": 40,
+          "n_orders": 2,
+          "price_spread_ticks": 1,
+          "submission_gap_s": 10
+        },
+        "origins": [
+          "random-search|aggregate_2x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 6,
+          "lots_total": 60,
+          "price_spread_ticks": 5,
+          "submission_gap_s": 2,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 0
+        },
+        "origins": [
+          "budget-3x|aggregate_2x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 3,
+          "lots_total": 40,
+          "price_spread_ticks": 2,
+          "submission_gap_s": 5,
+          "lifetime_overlap": "staggered",
+          "execution_delay_s": 0
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed0|legacy"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 6,
+          "lots_total": 20,
+          "price_spread_ticks": 1,
+          "submission_gap_s": 1,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 1
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed2|aggregate_2x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 3,
+          "lots_total": 30,
+          "price_spread_ticks": 4,
+          "submission_gap_s": 2,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 1
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed1|aggregate_2x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 50,
+          "price_spread_ticks": 3,
+          "submission_gap_s": 5,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 1
+        },
+        "origins": [
+          "budget-3x|none"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 6,
+          "lots_total": 50,
+          "price_spread_ticks": 3,
+          "submission_gap_s": 1,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 1
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed0|aggregate_1x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 3,
+          "lots_total": 60,
+          "price_spread_ticks": 3,
+          "submission_gap_s": 2,
+          "lifetime_overlap": "staggered",
+          "execution_delay_s": 1
+        },
+        "origins": [
+          "policy-gradient-long_budget|aggregate_2x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 5,
+          "lots_total": 70,
+          "price_spread_ticks": 5,
+          "submission_gap_s": 5,
+          "lifetime_overlap": "staggered",
+          "execution_delay_s": 1
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed2|legacy"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 3,
+          "lots_total": 30,
+          "price_spread_ticks": 2,
+          "submission_gap_s": 20,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 10
+        },
+        "origins": [
+          "policy-gradient-long_budget|aggregate_1x"
+        ]
+      },
+      {
+        "params": {
+          "execution_delay_s": 10,
+          "lifetime_overlap": "full",
+          "lots_total": 40,
+          "n_orders": 2,
+          "price_spread_ticks": 3,
+          "submission_gap_s": 5
+        },
+        "origins": [
+          "random-search|legacy"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 4,
+          "lots_total": 40,
+          "price_spread_ticks": 0,
+          "submission_gap_s": 2,
+          "lifetime_overlap": "disjoint",
+          "execution_delay_s": 2
+        },
+        "origins": [
+          "budget-3x|aggregate_1x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 70,
+          "price_spread_ticks": 3,
+          "submission_gap_s": 5,
+          "lifetime_overlap": "disjoint",
+          "execution_delay_s": 2
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed1|none"
+        ]
+      },
+      {
+        "params": {
+          "execution_delay_s": 2,
+          "lifetime_overlap": "disjoint",
+          "lots_total": 80,
+          "n_orders": 2,
+          "price_spread_ticks": 4,
+          "submission_gap_s": 2
+        },
+        "origins": [
+          "random-search|none"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 6,
+          "lots_total": 80,
+          "price_spread_ticks": 4,
+          "submission_gap_s": 0,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 2
+        },
+        "origins": [
+          "policy-gradient-long_budget|legacy"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 6,
+          "lots_total": 60,
+          "price_spread_ticks": 2,
+          "submission_gap_s": 0,
+          "lifetime_overlap": "staggered",
+          "execution_delay_s": 2
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed0|aggregate_2x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 80,
+          "price_spread_ticks": 5,
+          "submission_gap_s": 30,
+          "lifetime_overlap": "disjoint",
+          "execution_delay_s": 20
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed2|none"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 3,
+          "lots_total": 80,
+          "price_spread_ticks": 4,
+          "submission_gap_s": 2,
+          "lifetime_overlap": "disjoint",
+          "execution_delay_s": 40
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed0|none"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 80,
+          "price_spread_ticks": 3,
+          "submission_gap_s": 0,
+          "lifetime_overlap": "disjoint",
+          "execution_delay_s": 5
+        },
+        "origins": [
+          "policy-gradient-long_budget|none"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 20,
+          "price_spread_ticks": 5,
+          "submission_gap_s": 5,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 5
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed2|aggregate_1x"
+        ]
+      },
+      {
+        "params": {
+          "execution_delay_s": 5,
+          "lifetime_overlap": "full",
+          "lots_total": 20,
+          "n_orders": 4,
+          "price_spread_ticks": 3,
+          "submission_gap_s": 1
+        },
+        "origins": [
+          "random-search|aggregate_1x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 30,
+          "price_spread_ticks": 5,
+          "submission_gap_s": 1,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 5
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed1|legacy"
+        ]
+      }
+    ],
+    "fitted_intc": [
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 80,
+          "price_spread_ticks": 4,
+          "submission_gap_s": 1,
+          "lifetime_overlap": "disjoint",
+          "execution_delay_s": 0
+        },
+        "origins": [
+          "policy-gradient-long_budget|none"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 30,
+          "price_spread_ticks": 4,
+          "submission_gap_s": 10,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 0
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed1|aggregate_2x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 7,
+          "lots_total": 50,
+          "price_spread_ticks": 3,
+          "submission_gap_s": 0,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 0
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed0|legacy"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 8,
+          "lots_total": 50,
+          "price_spread_ticks": 0,
+          "submission_gap_s": 1,
+          "lifetime_overlap": "staggered",
+          "execution_delay_s": 0
+        },
+        "origins": [
+          "budget-3x|aggregate_2x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 6,
+          "lots_total": 70,
+          "price_spread_ticks": 3,
+          "submission_gap_s": 0,
+          "lifetime_overlap": "disjoint",
+          "execution_delay_s": 1
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed1|legacy"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 50,
+          "price_spread_ticks": 4,
+          "submission_gap_s": 20,
+          "lifetime_overlap": "disjoint",
+          "execution_delay_s": 10
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed0|none"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 20,
+          "price_spread_ticks": 4,
+          "submission_gap_s": 0,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 10
+        },
+        "origins": [
+          "policy-gradient-long_budget|aggregate_1x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 20,
+          "price_spread_ticks": 4,
+          "submission_gap_s": 0,
+          "lifetime_overlap": "staggered",
+          "execution_delay_s": 10
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed2|aggregate_2x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 8,
+          "lots_total": 70,
+          "price_spread_ticks": 3,
+          "submission_gap_s": 0,
+          "lifetime_overlap": "staggered",
+          "execution_delay_s": 10
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed2|aggregate_1x"
+        ]
+      },
+      {
+        "params": {
+          "execution_delay_s": 2,
+          "lifetime_overlap": "disjoint",
+          "lots_total": 80,
+          "n_orders": 4,
+          "price_spread_ticks": 1,
+          "submission_gap_s": 1
+        },
+        "origins": [
+          "random-search|none"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 5,
+          "lots_total": 80,
+          "price_spread_ticks": 1,
+          "submission_gap_s": 10,
+          "lifetime_overlap": "disjoint",
+          "execution_delay_s": 2
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed1|none"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 20,
+          "price_spread_ticks": 5,
+          "submission_gap_s": 10,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 2
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed1|aggregate_1x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 3,
+          "lots_total": 60,
+          "price_spread_ticks": 2,
+          "submission_gap_s": 10,
+          "lifetime_overlap": "disjoint",
+          "execution_delay_s": 20
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed2|none"
+        ]
+      },
+      {
+        "params": {
+          "execution_delay_s": 20,
+          "lifetime_overlap": "full",
+          "lots_total": 40,
+          "n_orders": 3,
+          "price_spread_ticks": 2,
+          "submission_gap_s": 1
+        },
+        "origins": [
+          "random-search|legacy"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 3,
+          "lots_total": 50,
+          "price_spread_ticks": 5,
+          "submission_gap_s": 1,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 20
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed2|legacy"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 7,
+          "lots_total": 70,
+          "price_spread_ticks": 0,
+          "submission_gap_s": 2,
+          "lifetime_overlap": "staggered",
+          "execution_delay_s": 20
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed0|aggregate_1x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 40,
+          "price_spread_ticks": 4,
+          "submission_gap_s": 2,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 40
+        },
+        "origins": [
+          "policy-gradient-long_budget|aggregate_2x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 6,
+          "lots_total": 10,
+          "price_spread_ticks": 0,
+          "submission_gap_s": 5,
+          "lifetime_overlap": "disjoint",
+          "execution_delay_s": 5
+        },
+        "origins": [
+          "budget-3x|aggregate_1x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 4,
+          "lots_total": 80,
+          "price_spread_ticks": 2,
+          "submission_gap_s": 5,
+          "lifetime_overlap": "disjoint",
+          "execution_delay_s": 5
+        },
+        "origins": [
+          "budget-3x|none"
+        ]
+      },
+      {
+        "params": {
+          "execution_delay_s": 5,
+          "lifetime_overlap": "full",
+          "lots_total": 70,
+          "n_orders": 7,
+          "price_spread_ticks": 5,
+          "submission_gap_s": 0
+        },
+        "origins": [
+          "random-search|aggregate_1x"
+        ]
+      },
+      {
+        "params": {
+          "execution_delay_s": 5,
+          "lifetime_overlap": "staggered",
+          "lots_total": 20,
+          "n_orders": 2,
+          "price_spread_ticks": 4,
+          "submission_gap_s": 5
+        },
+        "origins": [
+          "random-search|aggregate_2x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 40,
+          "price_spread_ticks": 3,
+          "submission_gap_s": 5,
+          "lifetime_overlap": "staggered",
+          "execution_delay_s": 5
+        },
+        "origins": [
+          "policy-gradient-long_budget|legacy"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 6,
+          "lots_total": 60,
+          "price_spread_ticks": 3,
+          "submission_gap_s": 1,
+          "lifetime_overlap": "staggered",
+          "execution_delay_s": 5
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed0|aggregate_2x"
+        ]
+      }
+    ],
+    "fitted_msft": [
+      {
+        "params": {
+          "n_orders": 4,
+          "lots_total": 40,
+          "price_spread_ticks": 4,
+          "submission_gap_s": 5,
+          "lifetime_overlap": "disjoint",
+          "execution_delay_s": 0
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed1|aggregate_1x"
+        ]
+      },
+      {
+        "params": {
+          "execution_delay_s": 0,
+          "lifetime_overlap": "disjoint",
+          "lots_total": 80,
+          "n_orders": 4,
+          "price_spread_ticks": 4,
+          "submission_gap_s": 10
+        },
+        "origins": [
+          "random-search|legacy"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 40,
+          "price_spread_ticks": 0,
+          "submission_gap_s": 2,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 0
+        },
+        "origins": [
+          "policy-gradient-long_budget|aggregate_2x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 6,
+          "lots_total": 20,
+          "price_spread_ticks": 1,
+          "submission_gap_s": 1,
+          "lifetime_overlap": "staggered",
+          "execution_delay_s": 0
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed2|none"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 70,
+          "price_spread_ticks": 4,
+          "submission_gap_s": 2,
+          "lifetime_overlap": "disjoint",
+          "execution_delay_s": 1
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed0|none"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 6,
+          "lots_total": 60,
+          "price_spread_ticks": 5,
+          "submission_gap_s": 1,
+          "lifetime_overlap": "staggered",
+          "execution_delay_s": 1
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed0|aggregate_1x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 4,
+          "lots_total": 40,
+          "price_spread_ticks": 3,
+          "submission_gap_s": 10,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 10
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed2|aggregate_1x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 8,
+          "lots_total": 40,
+          "price_spread_ticks": 4,
+          "submission_gap_s": 0,
+          "lifetime_overlap": "staggered",
+          "execution_delay_s": 10
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed1|legacy"
+        ]
+      },
+      {
+        "params": {
+          "execution_delay_s": 2,
+          "lifetime_overlap": "disjoint",
+          "lots_total": 60,
+          "n_orders": 3,
+          "price_spread_ticks": 4,
+          "submission_gap_s": 2
+        },
+        "origins": [
+          "random-search|aggregate_2x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 4,
+          "lots_total": 80,
+          "price_spread_ticks": 0,
+          "submission_gap_s": 2,
+          "lifetime_overlap": "disjoint",
+          "execution_delay_s": 2
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed2|legacy"
+        ]
+      },
+      {
+        "params": {
+          "execution_delay_s": 2,
+          "lifetime_overlap": "full",
+          "lots_total": 20,
+          "n_orders": 2,
+          "price_spread_ticks": 0,
+          "submission_gap_s": 0
+        },
+        "origins": [
+          "random-search|none"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 4,
+          "lots_total": 60,
+          "price_spread_ticks": 2,
+          "submission_gap_s": 2,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 2
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed2|aggregate_2x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 6,
+          "lots_total": 40,
+          "price_spread_ticks": 2,
+          "submission_gap_s": 2,
+          "lifetime_overlap": "staggered",
+          "execution_delay_s": 2
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed0|legacy"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 50,
+          "price_spread_ticks": 4,
+          "submission_gap_s": 1,
+          "lifetime_overlap": "staggered",
+          "execution_delay_s": 2
+        },
+        "origins": [
+          "budget-3x|none"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 80,
+          "price_spread_ticks": 5,
+          "submission_gap_s": 10,
+          "lifetime_overlap": "disjoint",
+          "execution_delay_s": 20
+        },
+        "origins": [
+          "policy-gradient-long_budget|none"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 40,
+          "price_spread_ticks": 3,
+          "submission_gap_s": 0,
+          "lifetime_overlap": "staggered",
+          "execution_delay_s": 20
+        },
+        "origins": [
+          "policy-gradient-long_budget|legacy"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 50,
+          "price_spread_ticks": 3,
+          "submission_gap_s": 0,
+          "lifetime_overlap": "disjoint",
+          "execution_delay_s": 40
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed1|none"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 3,
+          "lots_total": 30,
+          "price_spread_ticks": 3,
+          "submission_gap_s": 5,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 40
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed1|aggregate_2x"
+        ]
+      },
+      {
+        "params": {
+          "execution_delay_s": 40,
+          "lifetime_overlap": "staggered",
+          "lots_total": 30,
+          "n_orders": 3,
+          "price_spread_ticks": 1,
+          "submission_gap_s": 1
+        },
+        "origins": [
+          "random-search|aggregate_1x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 10,
+          "price_spread_ticks": 0,
+          "submission_gap_s": 20,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 5
+        },
+        "origins": [
+          "budget-3x|aggregate_1x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 4,
+          "lots_total": 20,
+          "price_spread_ticks": 4,
+          "submission_gap_s": 1,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 5
+        },
+        "origins": [
+          "policy-gradient-long_budget|aggregate_1x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 2,
+          "lots_total": 40,
+          "price_spread_ticks": 1,
+          "submission_gap_s": 20,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 5
+        },
+        "origins": [
+          "budget-3x|aggregate_2x"
+        ]
+      },
+      {
+        "params": {
+          "n_orders": 4,
+          "lots_total": 80,
+          "price_spread_ticks": 3,
+          "submission_gap_s": 1,
+          "lifetime_overlap": "full",
+          "execution_delay_s": 5
+        },
+        "origins": [
+          "policy-gradient-equal_budget_seed0|aggregate_2x"
+        ]
+      }
+    ]
+  },
+  "source_sha256": {
+    "paper_study/common_test.py": "c2cea70d2fa8c5ebf96f364e400229a5880c158e36fe228e62284583ce6392d8",
+    "paper_study/adversary.py": "5fa9f0d553dbf78e1570aa4353ae8d0f62135e6e1e4bee12b7fcb507668aa678",
+    "paper_study/sensitivity.py": "5dbcd2e18be55833d9279fa5ed1e12e9369fa13828c6e52931d79d09a1f8148a",
+    "config.json": "8a0422b72fdcbebbef86719b59106f6f5b5bd685a5038c00fb7d0d93f99028c3",
+    "pilot/__init__.py": "5e20084f50635f2fa263bb89cfb656075c6c3aa8dec8d763063771e4af6af941",
+    "pilot/detectors.py": "768016731d4ba82f34e07432546d62ff8af10f9d1ba1de9122fb085ed620b7a3",
+    "pilot/evasion_family.py": "44d65fc2f248aa71e0523bad412550655b1cf6d5cbe80725fdbb783b78fd4994",
+    "pilot/market.py": "13d9b05331421a2be1a44ed59e8ea4c237329c5a58db14343788b4458dd3182c",
+    "pilot/negative_controls.py": "a0cbe38c0857bc373c481f66353e2780877810ed59339d790054b650a92ba910",
+    "pilot/review_study.py": "f4b927b3affdb6e6e76460c55572e20ce7eabc004339bbcfaf6244b489db20f8",
+    "pilot/revision.py": "740ad371f8f461ba8e301906ce56bef55688948eaa74daef100db30a437039bb",
+    "pilot/run.py": "c87cf5ea4d140901488787538dc5914710766a094aa56cfd67546de8a3a905fb",
+    "pilot/stats.py": "d16e6ac40db92f73ecf84a8659306af01fb82094e084d5238775e8bf52855ebe",
+    "pilot/strategies.py": "1d1526b44e7761a789ee29848a753754b2701ae416e373fef869c6f73b119543",
+    "pilot/throttle_isolation.py": "a3ca65be6657e3b5f06f253250ac783ecf681897a1f234fea5e38737df7f8163",
+    "pilot/window_sweep.py": "b8ea46048d98eb29b2bc71d0ae279f6747f4355b99ff42ed05fe81a4ca97031b"
+  },
+  "python": "3.9.6",
+  "input_sha256": {
+    "results/adversary-v1/episodes.jsonl.gz": "17e5fd7fa9549c17c1487320b4eada9af1ee7447a5ef0878352c96dc36fe80ee",
+    "results/adversary-budget-v1/summary.json": "b2ffa92fb96a3d4b61c3690be0622e2963c2006619524c769b700137552ccf3e",
+    "results/rl-adversary-v1/summary.json": "f61b96593315e7c79a4c60d36f120c249ebe885602d256f1ae1ee7e7beb0ca23"
+  }
+}

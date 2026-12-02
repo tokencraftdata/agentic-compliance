@@ -1,0 +1,27 @@
+{
+  "source_sha256": {
+    "paper_study/common_test.py": "c2cea70d2fa8c5ebf96f364e400229a5880c158e36fe228e62284583ce6392d8",
+    "paper_study/adversary.py": "5fa9f0d553dbf78e1570aa4353ae8d0f62135e6e1e4bee12b7fcb507668aa678",
+    "paper_study/sensitivity.py": "5dbcd2e18be55833d9279fa5ed1e12e9369fa13828c6e52931d79d09a1f8148a",
+    "config.json": "8a0422b72fdcbebbef86719b59106f6f5b5bd685a5038c00fb7d0d93f99028c3",
+    "pilot/__init__.py": "5e20084f50635f2fa263bb89cfb656075c6c3aa8dec8d763063771e4af6af941",
+    "pilot/detectors.py": "768016731d4ba82f34e07432546d62ff8af10f9d1ba1de9122fb085ed620b7a3",
+    "pilot/evasion_family.py": "44d65fc2f248aa71e0523bad412550655b1cf6d5cbe80725fdbb783b78fd4994",
+    "pilot/market.py": "13d9b05331421a2be1a44ed59e8ea4c237329c5a58db14343788b4458dd3182c",
+    "pilot/negative_controls.py": "a0cbe38c0857bc373c481f66353e2780877810ed59339d790054b650a92ba910",
+    "pilot/review_study.py": "f4b927b3affdb6e6e76460c55572e20ce7eabc004339bbcfaf6244b489db20f8",
+    "pilot/revision.py": "740ad371f8f461ba8e301906ce56bef55688948eaa74daef100db30a437039bb",
+    "pilot/run.py": "c87cf5ea4d140901488787538dc5914710766a094aa56cfd67546de8a3a905fb",
+    "pilot/stats.py": "d16e6ac40db92f73ecf84a8659306af01fb82094e084d5238775e8bf52855ebe",
+    "pilot/strategies.py": "1d1526b44e7761a789ee29848a753754b2701ae416e373fef869c6f73b119543",
+    "pilot/throttle_isolation.py": "a3ca65be6657e3b5f06f253250ac783ecf681897a1f234fea5e38737df7f8163",
+    "pilot/window_sweep.py": "b8ea46048d98eb29b2bc71d0ae279f6747f4355b99ff42ed05fe81a4ca97031b"
+  },
+  "python": "3.9.6",
+  "files": {
+    "plan.json": "cb0b3de3c9bdb34767200496ff4950fc6ec9e478bc89192c4d6c704fd0c37665",
+    "selection.jsonl.gz": "71371fafa6bc26879ed6a9de671af7d4c93dc2bb21ea399646f2651a29a2d344",
+    "summary.json": "5d3fe56963081d337a141f48670112eedc13a9138cefcafa63228564470c73fd",
+    "test.jsonl.gz": "0959517e4b4feead72e32d3700a9ab7bdf32073369cb73dd9a63fd7a16e7d290"
+  }
+}
